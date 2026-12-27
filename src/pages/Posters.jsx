@@ -76,12 +76,12 @@ export default function Posters() {
           <div className="wrap section">
             <h2 className="title">Recent posters</h2>
             <p className="lead mt-5 max-w-[48ch] text-blush">I started with my own studio as the client. These were designed for Creative Labs, with AI assistance.</p>
-            <ul className="mt-12 grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+            <ul className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
               {posters.map((p) => (
                 <li key={p.file} className="rise-card">
                   <a href={asset(`images/posters/${p.file}.webp`)} target="_blank" rel="noopener noreferrer" className="group block">
-                    <Poster poster={p} sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 45vw, 90vw" loading="lazy" className="w-full rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5" />
-                    <span className="mt-4 block font-semibold group-hover:underline">{p.title}</span>
+                    <Poster poster={p} sizes="(min-width: 64rem) 26rem, 45vw" loading="lazy" className="w-full rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5" />
+                    <span className="mt-4 block font-semibold leading-snug group-hover:underline">{p.title}</span>
                     <span className="block text-blush">{p.width} × {p.height}</span>
                   </a>
                 </li>
