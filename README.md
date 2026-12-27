@@ -1,0 +1,61 @@
+# Dr. Mindtricks Creative Labs
+
+The website for Dr. Mindtricks Creative Labs. Built with React, Vite, Tailwind CSS, Motion and Lucide icons.
+
+```bash
+npm install
+npm run dev      # work on the site
+npm run build    # create the finished site in /dist
+npm test         # check the forms, the goal tool and article files
+```
+
+## Change things
+
+| To change | Edit |
+| --- | --- |
+| Email, WhatsApp, Instagram, booking link, MindGuide app link | `src/siteConfig.js` |
+| Projects | `src/content/projects.js` |
+| Services | `src/content/services.js` |
+| Articles | `src/content/insights/` |
+| Colours and type | `src/index.css` |
+
+### Add a project
+
+Put a cover image in `public/images` (1600 x 1000 works well), then copy a block in `src/content/projects.js` and change the values. The project gets its own page, and its category appears in the filter.
+
+### Add an article
+
+Create a file in `src/content/insights/`. The file name becomes the address, so `my-article.md` is published at `/insights/my-article`.
+
+```md
+---
+title: My article
+summary: One or two sentences.
+category: Marketing strategies
+date: 2027-01-15
+featured: true
+youtube: VIDEO_ID
+---
+
+Write the article here in Markdown.
+```
+
+`featured` and `youtube` are optional. The filter is built from the categories in use, so spell them the same way each time:
+
+Business and entrepreneurship, Marketing strategies, Artificial intelligence, Technology and software, Business breakdowns, Book insights, Personal development, Kenya–South Korea.
+
+## How it is organised
+
+- `src/pages` has one file per page, and `src/components` has the shared parts.
+- `src/mindguide` holds everything for MindGuide, so it can become its own app later.
+- `src/lib/enquiry.js` prepares every enquiry. Connect a form service or API here.
+- `scripts/prerender.mjs` writes a finished HTML file for every page during the build, for search engines and link previews.
+
+## Publishing
+
+On Vercel, import the repository and deploy. The settings are in `vercel.json`.
+
+| Build variable | Use |
+| --- | --- |
+| `SITE_URL` | Your domain, for example `https://example.com`. Adds canonical links, share images and a sitemap. Vercel fills this in by itself. |
+| `BASE_PATH` | Only for hosting in a sub-folder, for example `/Dr.Mindtricks/` on GitHub Pages. |

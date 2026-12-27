@@ -1,0 +1,30 @@
+// ------------------------------------------------------------------
+//  Dr. Mindtricks Creative Labs: site settings
+//  Leave a value as "" and the site hides whatever depends on it.
+// ------------------------------------------------------------------
+export const siteConfig = {
+  name: "Dr. Mindtricks",
+  studio: "Dr. Mindtricks Creative Labs",
+
+  // Country code + number, digits only.
+  whatsappNumber: "254742006166",
+  whatsappMessage: "Hello Dr. Mindtricks! I saw your website and I'd like to talk about a project.",
+
+  // Public email address shown on the site.
+  email: "hopejoseph254@gmail.com",
+
+  // Instagram username, without the @.
+  instagramHandle: "dr.mindtricks",
+
+  // Calendly, Cal.com or similar. While empty, "Book a consultation"
+  // opens the contact form with the consultation option chosen.
+  bookingUrl: "",
+
+  // Address of the MindGuide app once it is live.
+  mindguideAppUrl: "",
+};
+
+export const whatsappLink = (message = siteConfig.whatsappMessage) =>
+  `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+export const instagramLink = `https://instagram.com/${siteConfig.instagramHandle}`;

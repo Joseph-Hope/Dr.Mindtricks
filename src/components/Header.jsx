@@ -1,0 +1,95 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
+import { AnimatePresence, m } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { LensMark } from "./Icons";
+
+export const navItems = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/projects", label: "Projects" },
+  { to: "/mindguide", label: "MindGuide" },
+  { to: "/insights", label: "Insights" },
+  { to: "/contact", label: "Contact" },
+];
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 66rem)");
+    const onWide = () => setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 px-[clamp(0.75rem,2.6vw,2rem)] pt-3">
+      <div className="glass glass-nav mx-auto flex h-16 max-w-[82rem] items-center justify-between gap-6 rounded-full pl-5 pr-2 sm:pl-6">
+        <Link to="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[1.12rem] font-semibold tracking-[-0.01em] [font-stretch:110%]">
+          <LensMark className="h-[1.1rem]" />
+          Dr. Mindtricks
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-[clamp(1rem,1.9vw,1.9rem)] nav:flex">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className="py-2 text-[0.98rem] text-blush decoration-peach decoration-2 underline-offset-[0.5em] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline"
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <Link to="/contact" className="btn btn-main min-h-11 whitespace-nowrap px-5 py-2 text-[0.98rem]">
+            Let&rsquo;s work together
+          </Link>
+        </nav>
+
+        <button type="button" className="grid h-12 w-12 place-items-center nav:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <m.nav
+            id="mobile-menu"
+            aria-label="Main"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="glass glass-nav absolute inset-x-[clamp(0.75rem,2.6vw,2rem)] top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[1.75rem] nav:hidden"
+          >
+            <div className="flex flex-col gap-6 p-5">
+              <ul>
+                {navItems.map((item) => (
+                  <li key={item.to} className="border-b border-white/15">
+                    <NavLink to={item.to} end={item.to === "/"} onClick={() => setOpen(false)} className="block py-2 text-[1.5rem] font-medium tracking-[-0.02em] [font-stretch:110%] aria-[current=page]:text-peach">
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-main w-full">Let&rsquo;s work together</Link>
+            </div>
+          </m.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
