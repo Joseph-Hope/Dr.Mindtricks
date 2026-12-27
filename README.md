@@ -55,7 +55,7 @@ Business and entrepreneurship, Marketing strategies, Artificial intelligence, Te
 
 The site is live on Vercel at https://dr-mindtrickscom.vercel.app. The settings are in `vercel.json`.
 
-The Vercel project should be connected to this repository (Settings, then Git). Each merge into `main` then publishes the site, and each pull request gets its own preview address. After adding a custom domain, redeploy once so canonical links, share images and the sitemap use it.
+The Vercel project should be connected to this repository (Settings, then Git). Each merge into `main` then publishes the site, and each pull request gets its own preview address. If neither happens, check that the Vercel app on GitHub has access to this repository. After adding a custom domain, redeploy once so canonical links, share images and the sitemap use it.
 
 | Build variable | Use |
 | --- | --- |
