@@ -43,7 +43,7 @@ export default function Selftrick() {
           <div>
             <p className="tag text-xl">Selftrick</p>
             <h1 className="display mt-6">Understand yourself, then plan the way</h1>
-            <p className="lead mt-7 max-w-[46ch] text-blush">A personal development and planning platform, being designed now. It will help you clarify a goal, weigh the options and take the next step.</p>
+            <p className="lead mt-7 max-w-[46ch] text-blush">A personal development and planning platform, being built now. It will help you clarify a goal, weigh the options and take the next step.</p>
             {siteConfig.selftrickAppUrl ? (
               <a href={siteConfig.selftrickAppUrl} className="btn btn-main mt-9">Explore Selftrick <ArrowRight size={18} /></a>
             ) : (

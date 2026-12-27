@@ -34,7 +34,7 @@ export const projects = [
     line: "A personal development platform that turns a vague goal into a first step.",
     categories: ["design", "ai"],
     kind: "product",
-    status: "concept",
+    status: "development",
     cover: "/images/selftrick-cover.webp",
     coverAlt: "Branching lines spread out from one point, with a single path picked out in orange",
     featured: true,
