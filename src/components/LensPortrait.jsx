@@ -55,7 +55,7 @@ export function LensPortrait({ scene, className = "", eager = false, sizes = "56
         <svg key={scene} viewBox="0 0 560 720" className="lens-fade absolute inset-0 h-full w-full" aria-hidden="true">
           {lenses.map(({ cx, cy, r }) => (
             <g key={cx} transform={`translate(${cx} ${cy})`}>
-              <circle r={r} fill="var(--color-navy)" fillOpacity="0.93" />
+              <circle r={r} fill="var(--color-navy)" fillOpacity="0.9" />
               <g transform="scale(0.94)">{scenes[scene]}</g>
             </g>
           ))}

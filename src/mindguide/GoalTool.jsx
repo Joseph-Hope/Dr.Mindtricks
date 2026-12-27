@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { m } from "framer-motion";
+import { PathArt } from "../components/PathArt";
 import { blockers, buildPlan } from "./plan";
 
 export function GoalTool() {
@@ -45,7 +46,9 @@ export function GoalTool() {
         </form>
       </div>
 
-      <div className="bg-navy p-7 text-white sm:p-10 lg:min-h-[36rem]">
+      <div className="relative overflow-hidden rounded-3xl bg-deep p-3 text-white sm:p-6 lg:min-h-[36rem]">
+        <PathArt className="absolute -right-1/4 top-0 h-full w-[150%]" />
+        <div className="glass glass-dark relative rounded-2xl p-6 sm:p-8 lg:h-full">
         {plan ? (
           <div key={plan.id}>
             <h3 ref={result} tabIndex={-1} className="title break-words !text-[clamp(1.6rem,2.5vw,2.2rem)] !outline-none">{plan.goal}</h3>
@@ -55,21 +58,22 @@ export function GoalTool() {
                   <span className="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full bg-gold" aria-hidden="true" />
                   <p className="font-semibold text-gold">{s.when}</p>
                   <p className="mt-1">{s.text}</p>
-                  {s.note && <p className="mt-1 text-mist">{s.note}</p>}
+                  {s.note && <p className="mt-1 text-paper">{s.note}</p>}
                 </m.li>
               ))}
             </ol>
           </div>
         ) : (
-          <div className="flex h-full flex-col justify-between gap-10">
+          <div className="flex flex-col justify-between gap-10 lg:min-h-[29rem]">
             <p className="heading max-w-[20ch]">Your plan will appear here</p>
-            <ol className="space-y-7 border-l-2 border-line pl-7 text-mist">
+            <ol className="space-y-7 border-l-2 border-white/30 pl-7 text-paper">
               {["Today", "This week", "This month", "In 30 days"].map((w) => (
-                <li key={w} className="relative"><span className="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border-2 border-line bg-navy" aria-hidden="true" />{w}</li>
+                <li key={w} className="relative"><span className="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border-2 border-white/50 bg-navy" aria-hidden="true" />{w}</li>
               ))}
             </ol>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

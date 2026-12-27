@@ -33,16 +33,27 @@ function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden lg:min-h-[min(calc(100svh-4.75rem),54rem)]">
-      <div className="portrait-in relative mx-auto -mb-28 w-[min(88vw,27rem)] sm:-mb-24 lg:absolute lg:bottom-0 lg:left-[max(-1rem,calc(50%-45rem))] lg:mx-0 lg:mb-0 lg:h-full lg:w-auto">
-        <LensPortrait scene={scene} eager sizes="(min-width: 64rem) 42rem, 88vw" className="lg:h-full" />
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy to-transparent lg:hidden" />
+    <section
+      className="hero relative overflow-hidden"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const { style } = e.currentTarget;
+        style.setProperty("--x", (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        style.setProperty("--y", (e.clientY / window.innerHeight - 0.5).toFixed(3));
+      }}
+    >
+      <span className="drift light light-blue left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-54rem)] lg:h-[62rem] lg:w-[66rem]" style={{ "--far": "-36px" }} />
+      <span className="light light-gold bottom-[-14rem] right-[-10rem] h-[34rem] w-[50rem]" />
+      <div className="portrait-in relative mx-auto -mb-28 w-[min(88vw,27rem)] sm:-mb-24 lg:absolute lg:bottom-0 lg:left-[max(-1rem,calc(50%-45rem))] lg:mx-0 lg:mb-0 lg:h-[calc(100%-6.5rem)]">
+        <div className="drift lg:h-full" style={{ "--far": "22px" }}>
+          <LensPortrait scene={scene} eager sizes="(min-width: 64rem) 42rem, 88vw" className="lg:h-full" />
+        </div>
       </div>
 
-      <div className="wrap relative grid lg:min-h-[min(calc(100svh-4.75rem),54rem)] lg:grid-cols-[0.82fr_1fr]">
-        <div className="flex flex-col justify-center pb-14 lg:col-start-2 lg:py-12">
+      <div className="wrap relative flex flex-col pb-6 lg:min-h-[min(calc(100svh-5.75rem),54rem)] lg:pb-10">
+        <div className="flex flex-1 flex-col justify-center lg:ml-[45%] lg:py-8">
           <h1 className="display">One mind for marketing, design and software</h1>
-          <p className="lead mt-6 max-w-[42ch] text-mist">
+          <p className="lead mt-6 max-w-[42ch] text-paper">
             I&rsquo;m Dr. Mindtricks, a software developer and creative professional. I build digital products and help businesses grow, across Kenya, South Korea and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -50,7 +61,9 @@ function Hero() {
             <Link to="/projects" className="btn btn-line">Explore my work</Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-3 sm:gap-6 lg:mt-14" onMouseLeave={() => touched && setScene(null)}>
+        </div>
+
+        <div className="glass mt-10 grid grid-cols-3 rounded-3xl p-2 lg:mt-4" onMouseLeave={() => touched && setScene(null)}>
             {words.map((w) => (
               <button
                 key={w.id}
@@ -59,13 +72,12 @@ function Hero() {
                 onFocus={() => pick(w.id)}
                 onClick={() => pick(w.id)}
                 aria-pressed={scene === w.id}
-                className={`border-t-2 pt-3 text-left transition-colors duration-300 ${scene === w.id ? "border-gold" : "border-line"}`}
+                className={`flex flex-col rounded-2xl p-3 text-left transition-colors duration-300 sm:p-5 ${scene === w.id ? "bg-white/15" : ""}`}
               >
                 <span className={`block text-[clamp(1.25rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.02em] w-${w.id}`}>{w.label}</span>
-                <span className="mt-1 block text-[0.93rem] leading-snug text-mist">{w.line}</span>
+                <span className="mt-1 block text-[0.93rem] leading-snug text-paper">{w.line}</span>
               </button>
             ))}
-          </div>
         </div>
       </div>
     </section>
@@ -126,8 +138,10 @@ function Featured() {
           <div key={p.slug} className={i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5 md:pt-24"}>
             <Link to={`/projects/${p.slug}`} className="group block">
               <ProjectMedia project={p} className="aspect-[16/10] w-full object-cover" />
-              <h3 className="heading mt-5 decoration-cyan decoration-2 underline-offset-[0.2em] group-hover:underline">{p.title}</h3>
-              <p className="mt-2 max-w-[46ch] text-mist">{p.line}</p>
+              <div className="glass glass-dark relative mx-4 -mt-14 rounded-2xl p-5 sm:mx-6 sm:p-6">
+                <h3 className="heading decoration-cyan decoration-2 underline-offset-[0.2em] group-hover:underline">{p.title}</h3>
+                <p className="mt-2 max-w-[46ch] text-paper">{p.line}</p>
+              </div>
             </Link>
           </div>
         ))}

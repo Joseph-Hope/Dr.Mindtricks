@@ -74,12 +74,14 @@ export default function Contact() {
   };
 
   return (
-    <section className="wrap grid gap-x-20 gap-y-16 pb-20 pt-12 lg:grid-cols-[1.25fr_1fr] lg:pb-28 lg:pt-20">
+    <section className="relative overflow-hidden">
+      <span className="light light-blue opacity-70 -left-[20%] top-[18rem] h-[60rem] w-[70rem]" />
+      <div className="wrap relative grid gap-x-20 gap-y-16 pb-20 pt-12 lg:grid-cols-[1.25fr_1fr] lg:pb-28 lg:pt-20">
       <div>
         <h1 className="display">Tell me what you&rsquo;re working on</h1>
         <p className="lead mt-6 max-w-[48ch] text-mist">Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</p>
 
-        <form ref={form} onSubmit={submit} className="mt-12 scroll-mt-28 space-y-8">
+        <form ref={form} onSubmit={submit} className="glass mt-10 scroll-mt-28 space-y-8 rounded-3xl p-5 sm:p-8">
           <fieldset>
             <legend className="label">What is it about?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -165,6 +167,7 @@ export default function Contact() {
           </ul>
         </div>
       </aside>
+      </div>
     </section>
   );
 }

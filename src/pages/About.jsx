@@ -34,7 +34,9 @@ const philosophy = [
 export default function About() {
   return (
     <>
-      <section className="wrap grid items-end gap-10 pt-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pt-16">
+      <section className="relative overflow-hidden">
+        <span className="light light-blue -right-[14rem] top-0 h-[52rem] w-[60rem]" />
+        <div className="wrap relative grid items-end gap-10 pt-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pt-16">
         <div className="pb-4 lg:pb-24">
           <h1 className="display">I like problems that need more than one skill</h1>
           <p className="lead mt-8 max-w-[52ch] text-mist">
@@ -42,6 +44,7 @@ export default function About() {
           </p>
         </div>
         <LensPortrait eager className="mx-auto w-full max-w-[26rem] lg:max-w-none" sizes="(min-width: 64rem) 36rem, 26rem" />
+        </div>
       </section>
 
       <section className="on-paper section">

@@ -9,7 +9,7 @@ export function Footer() {
   const onContact = useLocation().pathname.startsWith("/contact");
 
   return (
-    <footer className="bg-navy">
+    <footer className="overflow-x-clip bg-navy">
       {!onContact && (
         <section className="section wrap grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div>
