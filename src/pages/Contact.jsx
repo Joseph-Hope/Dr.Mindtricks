@@ -75,11 +75,11 @@ export default function Contact() {
 
   return (
     <section className="relative overflow-hidden">
-      <span className="light light-blue opacity-70 -left-[20%] top-[18rem] h-[60rem] w-[70rem]" />
+      <span className="live light light-a opacity-60 -left-[20%] top-[24rem] h-[60rem] w-[70rem]" />
       <div className="wrap relative grid gap-x-20 gap-y-16 pb-20 pt-12 lg:grid-cols-[1.25fr_1fr] lg:pb-28 lg:pt-20">
       <div>
         <h1 className="display">Tell me what you&rsquo;re working on</h1>
-        <p className="lead mt-6 max-w-[48ch] text-mist">Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</p>
+        <p className="lead mt-6 max-w-[48ch] text-blush">Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</p>
 
         <form ref={form} onSubmit={submit} className="glass mt-10 scroll-mt-28 space-y-8 rounded-3xl p-5 sm:p-8">
           <fieldset>
@@ -133,7 +133,7 @@ export default function Contact() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" className="btn btn-gold"><WhatsAppIcon size={18} /> Continue in WhatsApp</button>
+            <button type="submit" className="btn btn-main"><WhatsAppIcon size={18} /> Continue in WhatsApp</button>
             {siteConfig.email && <button type="button" onClick={sendEmail} className="btn btn-line">Send by email</button>}
           </div>
           <div role="status">
@@ -151,7 +151,7 @@ export default function Contact() {
         <Clocks className="max-w-[30rem]" />
         <div>
           <h2 className="heading">Prefer to talk it through?</h2>
-          <p className="mt-2 max-w-[42ch] text-mist">Book a consultation and we can work out what you need before you commit to anything.</p>
+          <p className="mt-2 max-w-[42ch] text-blush">Book a consultation and we can work out what you need before you commit to anything.</p>
           {siteConfig.bookingUrl ? (
             <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-5">Book a consultation</a>
           ) : (
@@ -161,9 +161,9 @@ export default function Contact() {
         <div>
           <h2 className="heading">Direct lines</h2>
           <ul className="mt-3 space-y-1">
-            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan"><WhatsAppIcon /> WhatsApp</a></li>
-            <li><a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan"><InstagramIcon /> @{siteConfig.instagramHandle}</a></li>
-            {siteConfig.email && <li><a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center gap-3 hover:text-cyan"><Mail size={22} /> {siteConfig.email}</a></li>}
+            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:text-peach"><WhatsAppIcon /> WhatsApp</a></li>
+            <li><a href={instagramLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 hover:text-peach"><InstagramIcon /> @{siteConfig.instagramHandle}</a></li>
+            {siteConfig.email && <li><a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center gap-3 hover:text-peach"><Mail size={22} /> {siteConfig.email}</a></li>}
           </ul>
         </div>
       </aside>

@@ -49,12 +49,12 @@ export function Header() {
               key={item.to}
               to={item.to}
               end={item.to === "/"}
-              className="py-2 text-[0.98rem] text-paper decoration-cyan decoration-2 underline-offset-[0.5em] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline"
+              className="py-2 text-[0.98rem] text-blush decoration-peach decoration-2 underline-offset-[0.5em] transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline"
             >
               {item.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn-gold min-h-11 whitespace-nowrap px-5 py-2 text-[0.98rem]">
+          <Link to="/contact" className="btn btn-main min-h-11 whitespace-nowrap px-5 py-2 text-[0.98rem]">
             Let&rsquo;s work together
           </Link>
         </nav>
@@ -79,13 +79,13 @@ export function Header() {
               <ul>
                 {navItems.map((item) => (
                   <li key={item.to} className="border-b border-white/15">
-                    <NavLink to={item.to} end={item.to === "/"} onClick={() => setOpen(false)} className="block py-2 text-[1.5rem] font-medium tracking-[-0.02em] [font-stretch:110%] aria-[current=page]:text-cyan">
+                    <NavLink to={item.to} end={item.to === "/"} onClick={() => setOpen(false)} className="block py-2 text-[1.5rem] font-medium tracking-[-0.02em] [font-stretch:110%] aria-[current=page]:text-peach">
                       {item.label}
                     </NavLink>
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-gold w-full">Let&rsquo;s work together</Link>
+              <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-main w-full">Let&rsquo;s work together</Link>
             </div>
           </m.nav>
         )}

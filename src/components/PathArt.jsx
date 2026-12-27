@@ -26,18 +26,20 @@ export function PathArt({ className = "" }) {
 
   return (
     <svg ref={ref} viewBox="0 0 800 600" className={`${seen ? "is-in" : ""} ${className}`} fill="none" aria-hidden="true">
-      {routes.map((d) => (
+      {routes.map((d, i) => (
         <g key={d}>
-          <path d={d} pathLength="1" className="draw-in" stroke="var(--color-cyan)" strokeOpacity="0.55" strokeWidth="2" />
-          <circle cx="780" cy={d.split(" ").at(-1)} r="6" stroke="var(--color-cyan)" strokeWidth="2" />
+          <path d={d} pathLength="1" className="draw-in" stroke="var(--color-white)" strokeOpacity="0.45" strokeWidth="2" />
+          <path d={d} pathLength="1" className="live pulse" style={{ animationDelay: `${i * -1.7}s` }} stroke="var(--color-white)" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="780" cy={d.split(" ").at(-1)} r="6" stroke="var(--color-white)" strokeWidth="2" />
         </g>
       ))}
-      <path d="M20 300C200 300 250 235 420 240S640 215 780 225" pathLength="1" className="draw-in" stroke="var(--color-gold)" strokeWidth="5" />
+      <path d="M20 300C200 300 250 235 420 240S640 215 780 225" pathLength="1" className="draw-in" stroke="var(--color-orange)" strokeWidth="5" />
+      <path d="M20 300C200 300 250 235 420 240S640 215 780 225" pathLength="1" className="live pulse" stroke="var(--color-white)" strokeWidth="5" strokeLinecap="round" />
       {[[224, 268], [420, 240], [611, 231]].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="8" fill="var(--color-gold)" />
+        <circle key={x} cx={x} cy={y} r="8" fill="var(--color-orange)" />
       ))}
       <circle cx="20" cy="300" r="12" fill="var(--color-white)" />
-      <circle cx="780" cy="225" r="14" fill="var(--color-gold)" />
+      <circle cx="780" cy="225" r="14" fill="var(--color-orange)" />
     </svg>
   );
 }

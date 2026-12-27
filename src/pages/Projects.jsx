@@ -13,7 +13,7 @@ export default function Projects() {
   return (
     <section className="wrap pb-12 pt-12 lg:pt-20">
       <h1 className="display max-w-[14ch]">Work, products and experiments</h1>
-      <p className="lead mt-8 max-w-[52ch] text-mist">Each project covers the problem, what I did and what I used to do it.</p>
+      <p className="lead mt-8 max-w-[52ch] text-blush">Each project covers the problem, what I did and what I used to do it.</p>
 
       <div role="group" aria-label="Filter projects" className="mt-10 flex flex-wrap gap-2">
         {[{ id: "all", label: "All" }, ...used].map((c) => (
@@ -24,14 +24,14 @@ export default function Projects() {
 
       <div className="mt-14">
           {shown.map((p) => (
-            <article key={p.slug} className="border-t border-line py-10 md:py-14">
+            <article key={p.slug} className="rise border-t border-white/25 py-10 md:py-14">
               <Link to={`/projects/${p.slug}`} className="group grid items-center gap-x-14 gap-y-7 lg:grid-cols-[1.35fr_1fr]">
                 <ProjectMedia project={p} className="aspect-[16/10] w-full object-cover" />
                 <div>
-                  <h2 className="title decoration-cyan decoration-[3px] underline-offset-[0.14em] group-hover:underline">{p.title}</h2>
-                  <p className="lead mt-4 max-w-[38ch] text-mist">{p.line}</p>
+                  <h2 className="title decoration-peach decoration-[3px] underline-offset-[0.14em] group-hover:underline">{p.title}</h2>
+                  <p className="lead mt-4 max-w-[38ch] text-blush">{p.line}</p>
                   <p className="mt-6">{p.categories.map(categoryLabel).join(", ")}</p>
-                  {p.status && <p className="mt-1 text-gold">{p.status}</p>}
+                  {p.status && <p className="tag mt-5">{p.status}</p>}
                 </div>
               </Link>
             </article>

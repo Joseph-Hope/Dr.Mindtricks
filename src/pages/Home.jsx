@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
+import { LensMark } from "../components/Icons";
 import { LensPortrait } from "../components/LensPortrait";
+import { motionPaused } from "../components/MotionToggle";
+import { Skyline } from "../components/Skyline";
+import { asset } from "../lib/asset";
 import { PathArt } from "../components/PathArt";
 import { ProjectMedia } from "../components/ProjectMedia";
 import { ArticleRow } from "../components/ArticleRow";
@@ -17,20 +21,23 @@ const words = [
 
 function Hero() {
   const [scene, setScene] = useState(null);
-  const [touched, setTouched] = useState(false);
+  const [held, setHeld] = useState(false);
 
-  // Play the three scenes once, then hand control to the visitor.
+  // The glasses keep changing until someone points at a word or pauses motion.
   useEffect(() => {
-    if (touched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const steps = ["think", "create", "grow", null];
-    const timers = steps.map((s, i) => setTimeout(() => setScene(s), 1900 + i * 2300));
-    return () => timers.forEach(clearTimeout);
-  }, [touched]);
+    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const order = [null, "think", "create", "grow"];
+    const timer = setInterval(() => {
+      if (!motionPaused()) setScene((now) => order[(order.indexOf(now) + 1) % order.length]);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, [held]);
 
   const pick = (id) => {
-    setTouched(true);
+    setHeld(true);
     setScene(id);
   };
+  const release = () => setHeld(false);
 
   return (
     <section
@@ -42,8 +49,12 @@ function Hero() {
         style.setProperty("--y", (e.clientY / window.innerHeight - 0.5).toFixed(3));
       }}
     >
-      <span className="drift light light-blue left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-54rem)] lg:h-[62rem] lg:w-[66rem]" style={{ "--far": "-36px" }} />
-      <span className="light light-gold bottom-[-14rem] right-[-10rem] h-[34rem] w-[50rem]" />
+      <span className="drift live light light-a left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-61rem)] lg:h-[60rem] lg:w-[54rem]" style={{ "--far": "-36px" }} />
+      <span className="live light light-b bottom-[-14rem] right-[-10rem] h-[34rem] w-[50rem]" />
+      <span className="halftone absolute left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-56rem)] lg:h-[60rem] lg:w-[54rem]" />
+      <div className="drift absolute -inset-x-6 bottom-0 h-[60%] lg:h-[66%]" style={{ "--far": "-14px" }}>
+        <Skyline className="h-full w-full text-crimson/45" />
+      </div>
       <div className="portrait-in relative mx-auto -mb-28 w-[min(88vw,27rem)] sm:-mb-24 lg:absolute lg:bottom-0 lg:left-[max(-1rem,calc(50%-45rem))] lg:mx-0 lg:mb-0 lg:h-[calc(100%-6.5rem)]">
         <div className="drift lg:h-full" style={{ "--far": "22px" }}>
           <LensPortrait scene={scene} eager sizes="(min-width: 64rem) 42rem, 88vw" className="lg:h-full" />
@@ -52,18 +63,25 @@ function Hero() {
 
       <div className="wrap relative flex flex-col pb-6 lg:min-h-[min(calc(100svh-5.75rem),54rem)] lg:pb-10">
         <div className="flex flex-1 flex-col justify-center lg:ml-[45%] lg:py-8">
-          <h1 className="display">One mind for marketing, design and software</h1>
-          <p className="lead mt-6 max-w-[42ch] text-paper">
+          <h1 className="poster" style={{ "--worn": `url(${asset("images/worn.png")})` }}>
+            <span className="word poster-small" style={{ animationDelay: "0.1s" }}>One mind for </span>
+            <span className="word worn poster-a" style={{ animationDelay: "0.22s" }}>marketing, </span>
+            <span className="relative z-10 -mb-[0.5em] -mt-[0.4em] ml-[34%] block text-[calc(var(--u)*0.32)] leading-none">
+              <span className="tag tag-in">design and </span>
+            </span>
+            <span className="word worn poster-b" style={{ animationDelay: "0.36s" }}>software</span>
+          </h1>
+          <p className="lead mt-6 max-w-[46ch] text-blush">
             I&rsquo;m Dr. Mindtricks, a software developer and creative professional. I build digital products and help businesses grow, across Kenya, South Korea and beyond.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn btn-gold">Work with me <ArrowRight size={18} /></Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/contact" className="btn btn-main">Work with me <ArrowRight size={18} /></Link>
             <Link to="/projects" className="btn btn-line">Explore my work</Link>
           </div>
 
         </div>
 
-        <div className="glass mt-10 grid grid-cols-3 rounded-3xl p-2 lg:mt-4" onMouseLeave={() => touched && setScene(null)}>
+        <div className="glass mt-10 grid grid-cols-3 [--tint:rgb(120_14_4/0.64)] rounded-3xl p-2 lg:mt-4" onMouseLeave={release} onBlur={release}>
             {words.map((w) => (
               <button
                 key={w.id}
@@ -75,12 +93,31 @@ function Hero() {
                 className={`flex flex-col rounded-2xl p-3 text-left transition-colors duration-300 sm:p-5 ${scene === w.id ? "bg-white/15" : ""}`}
               >
                 <span className={`block text-[clamp(1.25rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.02em] w-${w.id}`}>{w.label}</span>
-                <span className="mt-1 block text-[0.93rem] leading-snug text-paper">{w.line}</span>
+                <span className="mt-1 block text-[0.93rem] leading-snug text-white">{w.line}</span>
               </button>
             ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Ticker() {
+  const names = pillars.flatMap((p) => p.services.map((s) => s.name));
+  return (
+    <div className="overflow-hidden bg-orange py-4 text-ink" aria-hidden="true">
+      <div className="live ticker flex w-max">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="flex shrink-0">
+            {names.map((name) => (
+              <li key={name} className="flex items-center whitespace-nowrap text-[clamp(1.15rem,1.8vw,1.5rem)] font-semibold tracking-[-0.015em]">
+                {name}<LensMark className="mx-7 h-4" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -95,13 +132,13 @@ function Pillars() {
         <div className="mt-12 md:mt-16">
           {pillars.map((p) => (
             <div key={p.id}>
-              <Link to={`/services#${p.id}`} className="group grid items-center gap-x-10 gap-y-4 border-t border-paper-line py-8 md:grid-cols-[1.05fr_1fr_auto] md:py-10">
-                <span className={`text-[clamp(4rem,10.5vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.045em] transition-colors duration-300 group-hover:text-deep w-${p.id}`}>{p.name}</span>
+              <Link to={`/services#${p.id}`} className="rise group grid items-center gap-x-10 gap-y-4 border-t border-paper-line py-8 md:grid-cols-[1.05fr_1fr_auto] md:py-10">
+                <span className={`text-[clamp(4rem,10.5vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.045em] widen transition-colors duration-300 group-hover:text-red w-${p.id}`}>{p.name}</span>
                 <span>
                   <span className="heading block">{p.title}</span>
-                  <span className="mt-2 block text-pretty text-slate">{p.services.slice(0, 4).map((s) => s.name).join(", ")} and more.</span>
+                  <span className="mt-2 block text-pretty text-clay">{p.services.slice(0, 4).map((s) => s.name).join(", ")} and more.</span>
                 </span>
-                <span className="hidden h-14 w-14 place-items-center rounded-full border-2 border-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white md:grid">
+                <span className="hidden h-14 w-14 place-items-center rounded-full border-2 border-ink transition-colors duration-300 group-hover:bg-red group-hover:border-red group-hover:text-white md:grid">
                   <ArrowRight size={22} />
                 </span>
               </Link>
@@ -116,7 +153,7 @@ function Pillars() {
 function Intro() {
   return (
     <section className="section wrap">
-      <div className="max-w-[62rem]">
+      <div className="rise max-w-[62rem]">
         <p className="text-[clamp(1.6rem,3.1vw,2.75rem)] font-medium leading-[1.18] tracking-[-0.022em]">
           Many businesses hire one person for the website, another for the design and a third for the marketing, then spend their time translating between them. I do all three, so the idea stays whole from the first conversation to the launch.
         </p>
@@ -135,12 +172,12 @@ function Featured() {
       </div>
       <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12">
         {projects.filter((p) => p.featured).slice(0, 4).map((p, i) => (
-          <div key={p.slug} className={i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5 md:pt-24"}>
-            <Link to={`/projects/${p.slug}`} className="group block">
+          <div key={p.slug} className={`rise-card ${i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5 md:pt-24"}`}>
+            <Link to={`/projects/${p.slug}`} className="group block transition-transform duration-300 hover:-translate-y-1.5">
               <ProjectMedia project={p} className="aspect-[16/10] w-full object-cover" />
               <div className="glass glass-dark relative mx-4 -mt-14 rounded-2xl p-5 sm:mx-6 sm:p-6">
-                <h3 className="heading decoration-cyan decoration-2 underline-offset-[0.2em] group-hover:underline">{p.title}</h3>
-                <p className="mt-2 max-w-[46ch] text-paper">{p.line}</p>
+                <h3 className="heading decoration-peach decoration-2 underline-offset-[0.2em] group-hover:underline">{p.title}</h3>
+                <p className="mt-2 max-w-[46ch] text-blush">{p.line}</p>
               </div>
             </Link>
           </div>
@@ -152,15 +189,15 @@ function Featured() {
 
 function MindGuideIntro() {
   return (
-    <section className="overflow-hidden bg-deep">
+    <section className="overflow-hidden bg-crimson">
       <div className="wrap section grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 className="title">Meet MindGuide, a clearer way to plan what comes next</h2>
-          <p className="lead mt-6 max-w-[46ch] text-paper">
+          <p className="lead mt-6 max-w-[46ch] text-blush">
             My self-development app is in the making. It helps you understand where you are, look at your options and turn one goal into steps you can take.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link to="/mindguide" className="btn btn-gold">Explore MindGuide <ArrowRight size={18} /></Link>
+            <Link to="/mindguide" className="btn btn-main">Explore MindGuide <ArrowRight size={18} /></Link>
             <Link to="/mindguide#try" className="link">Try the goal tool</Link>
           </div>
         </div>
@@ -188,6 +225,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Ticker />
       <Pillars />
       <Intro />
       <Featured />

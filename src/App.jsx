@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import { Header } from "./components/Header";
+import { MotionToggle } from "./components/MotionToggle";
 import { Footer } from "./components/Footer";
 import { getMeta } from "./lib/meta";
 import Home from "./pages/Home";
@@ -39,7 +40,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
-      <a href="#main" className="fixed left-4 top-0 z-[60] -translate-y-full bg-gold px-4 py-3 font-semibold text-navy focus:translate-y-4">Skip to content</a>
+      <a href="#main" className="fixed left-4 top-0 z-[60] -translate-y-full bg-peach px-4 py-3 font-semibold text-ink focus:translate-y-4">Skip to content</a>
       <Header />
       <main id="main" key={pathname} className="page">
         <Routes>
@@ -56,6 +57,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <MotionToggle />
     </MotionConfig>
     </LazyMotion>
   );

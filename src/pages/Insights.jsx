@@ -23,15 +23,15 @@ export default function Insights() {
     <>
       <section className="wrap pb-14 pt-12 lg:pb-20 lg:pt-20">
         <h1 className="display max-w-[14ch]">Ideas you can put to work</h1>
-        <p className="lead mt-8 max-w-[52ch] text-mist">Business, marketing, AI, technology and the habits behind good decisions.</p>
+        <p className="lead mt-8 max-w-[52ch] text-blush">Business, marketing, AI, technology and the habits behind good decisions.</p>
       </section>
 
-      <Link to={`/insights/${featured.slug}`} className="group block bg-deep">
+      <Link to={`/insights/${featured.slug}`} className="group block bg-crimson">
         <div className="wrap grid gap-x-16 gap-y-6 py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <h2 className="title decoration-gold decoration-[3px] underline-offset-[0.14em] group-hover:underline">{featured.title}</h2>
+          <h2 className="title decoration-peach decoration-[3px] underline-offset-[0.14em] group-hover:underline">{featured.title}</h2>
           <div>
             <p className="lead">{featured.summary}</p>
-            <p className="mt-4 text-paper">{featured.category}, {featured.minutes} min read</p>
+            <p className="mt-4 text-blush">{featured.category}, {featured.minutes} min read</p>
           </div>
         </div>
       </Link>
@@ -46,8 +46,8 @@ export default function Insights() {
             </div>
             <label className="relative order-first lg:order-none">
               <span className="sr-only">Search articles</span>
-              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate" />
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search articles" className="field pl-12 placeholder:text-slate" />
+              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-clay" />
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search articles" className="field pl-12 placeholder:text-clay" />
             </label>
           </div>
           <p className="sr-only" role="status">{results.length} {results.length === 1 ? "article" : "articles"} shown</p>

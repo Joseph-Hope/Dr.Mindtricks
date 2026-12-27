@@ -9,7 +9,7 @@ function Fact({ title, items }) {
   return (
     <div className="border-t border-paper-line py-5">
       <h2 className="font-semibold">{title}</h2>
-      <ul className="mt-2 text-slate">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+      <ul className="mt-2 text-clay">{items.map((i) => <li key={i}>{i}</li>)}</ul>
     </div>
   );
 }
@@ -22,9 +22,9 @@ export default function Project() {
   return (
     <article>
       <header className="wrap pb-12 pt-10 lg:pt-14">
-        <Link to="/projects" className="inline-flex items-center gap-2 py-2 text-mist hover:text-white"><ArrowLeft size={18} /> Projects</Link>
+        <Link to="/projects" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Projects</Link>
         <h1 className="display mt-6">{project.title}</h1>
-        <p className="lead mt-5 max-w-[50ch] text-mist">{project.line}</p>
+        <p className="lead mt-5 max-w-[50ch] text-blush">{project.line}</p>
       </header>
       <div className="wrap pb-16"><ProjectMedia project={project} loading="eager" className="w-full" /></div>
 
@@ -34,12 +34,12 @@ export default function Project() {
             <p className="text-[clamp(1.3rem,2vw,1.7rem)] leading-[1.38]">{project.description}</p>
             <section>
               <h2 className="heading">The objective</h2>
-              <p className="lead mt-3 text-slate">{project.objective}</p>
+              <p className="lead mt-3 text-clay">{project.objective}</p>
             </section>
             {project.outcome && (
               <section>
                 <h2 className="heading">The outcome</h2>
-                <p className="lead mt-3 text-slate">{project.outcome}</p>
+                <p className="lead mt-3 text-clay">{project.outcome}</p>
               </section>
             )}
             {project.links?.length > 0 && (
@@ -64,9 +64,9 @@ export default function Project() {
       </div>
 
       {next !== project && (
-        <Link to={`/projects/${next.slug}`} className="group block bg-deep">
+        <Link to={`/projects/${next.slug}`} className="group block bg-crimson">
           <div className="wrap flex items-center justify-between gap-6 py-12 md:py-16">
-            <p><span className="block text-paper">Next project</span><span className="title mt-1 block">{next.title}</span></p>
+            <p><span className="block text-blush">Next project</span><span className="title mt-1 block">{next.title}</span></p>
             <ArrowRight size={40} className="shrink-0 transition-transform duration-300 group-hover:translate-x-2" />
           </div>
         </Link>

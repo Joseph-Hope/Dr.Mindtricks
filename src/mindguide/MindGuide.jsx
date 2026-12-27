@@ -25,16 +25,16 @@ const features = [
 export default function MindGuide() {
   return (
     <>
-      <section className="overflow-hidden bg-deep">
+      <section className="overflow-hidden bg-crimson">
         <div className="wrap grid items-center gap-12 py-14 lg:min-h-[40rem] lg:grid-cols-[1.15fr_1fr] lg:py-20">
           <div>
-            <p className="heading text-gold">MindGuide</p>
-            <h1 className="display mt-4">Understand yourself, then plan the way</h1>
-            <p className="lead mt-7 max-w-[46ch] text-paper">A self-development and decision-support app in the making. It helps you clarify a goal, weigh the options and take the next step.</p>
+            <p className="tag text-xl">MindGuide</p>
+            <h1 className="display mt-6">Understand yourself, then plan the way</h1>
+            <p className="lead mt-7 max-w-[46ch] text-blush">A self-development and decision-support app in the making. It helps you clarify a goal, weigh the options and take the next step.</p>
             {siteConfig.mindguideAppUrl ? (
-              <a href={siteConfig.mindguideAppUrl} className="btn btn-gold mt-9">Explore MindGuide <ArrowRight size={18} /></a>
+              <a href={siteConfig.mindguideAppUrl} className="btn btn-main mt-9">Explore MindGuide <ArrowRight size={18} /></a>
             ) : (
-              <a href="#try" className="btn btn-gold mt-9">Try the goal tool <ArrowRight size={18} /></a>
+              <a href="#try" className="btn btn-main mt-9">Try the goal tool <ArrowRight size={18} /></a>
             )}
           </div>
           <PathArt className="w-full lg:w-[115%]" />
@@ -57,26 +57,26 @@ export default function MindGuide() {
         <h2 className="title">How it will work</h2>
         <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
-            <li key={s.title} className="relative border-t-2 border-cyan pt-7">
-              <span className="absolute -top-[9px] left-0 h-4 w-4 rounded-full bg-gold" aria-hidden="true" />
+            <li key={s.title} className="rise relative border-t-2 border-peach pt-7">
+              <span className="absolute -top-[9px] left-0 h-4 w-4 rounded-full bg-peach" aria-hidden="true" />
               <h3 className="heading">{s.title}</h3>
-              <p className="mt-3 text-mist">{s.text}</p>
+              <p className="mt-3 text-blush">{s.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="bg-deep">
+      <section className="bg-crimson">
         <div className="wrap section grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <h2 className="title">What is planned</h2>
-            <p className="lead mt-5 max-w-[36ch] text-paper">The benefit is simple: less time circling the question, and more time on a step you chose for yourself.</p>
+            <p className="lead mt-5 max-w-[36ch] text-blush">The benefit is simple: less time circling the question, and more time on a step you chose for yourself.</p>
           </div>
           <dl>
             {features.map((f) => (
-              <div key={f.title} className="border-t border-white/30 py-6">
+              <div key={f.title} className="rise border-t border-white/30 py-6">
                 <dt className="heading">{f.title}</dt>
-                <dd className="mt-2 max-w-[52ch] text-paper">{f.text}</dd>
+                <dd className="mt-2 max-w-[52ch] text-blush">{f.text}</dd>
               </div>
             ))}
           </dl>

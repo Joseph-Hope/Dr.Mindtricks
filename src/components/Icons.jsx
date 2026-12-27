@@ -23,7 +23,7 @@ export function LensMark({ className }) {
       <circle cx="9" cy="9" r="7.5" />
       <circle cx="31" cy="9" r="7.5" />
       <path d="M16 7q4-3 8 0" />
-      <circle cx="31" cy="9" r="2.6" fill="var(--color-gold)" stroke="none" />
+      <circle cx="31" cy="9" r="2.6" fill="var(--color-orange)" stroke="none" />
     </svg>
   );
 }
