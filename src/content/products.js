@@ -13,7 +13,7 @@ const all = [
       "A personal development and planning platform, designed for people who think, learn and organise their lives in different ways.",
     points: ["Guided self-reflection", "Goals broken into small steps", "Settings that adapt to how you think, including for ADHD and autism"],
     price: "A free plan is part of the design",
-    status: "concept",
+    status: "development",
     link: { to: "/selftrick", label: "Explore Selftrick" },
     project: "selftrick",
   },
