@@ -102,7 +102,7 @@ export const projects = [
     ],
     screens: [
       { src: "/images/site-about.webp", alt: "About page with a large red headline beside the portrait", caption: "About, designed like a poster", width: 1600, height: 1000 },
-      { src: "/images/site-posters.webp", alt: "Poster design page with a large worn-print headline over an orange glow", caption: "Poster design, with type that looks printed", width: 1600, height: 1000 },
+      { src: "/images/site-posters.webp", alt: "Poster design page with a large worn-print headline beside three fanned posters", caption: "Poster design, with type that looks printed", width: 1600, height: 1000 },
     ],
     role: ["Brand and content direction", "Requirements and structure", "Design and development with AI assistance"],
     tools: ["React", "Vite", "Tailwind CSS", "Motion", "Claude", "Vercel"],

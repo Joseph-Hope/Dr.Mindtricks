@@ -4,6 +4,39 @@ import { Steps } from "../components/Steps";
 import { asset } from "../lib/asset";
 import { kinds, posters, sizes, steps } from "../content/posters";
 
+function Poster({ poster, sizes: widths, className = "", ...rest }) {
+  const path = `images/posters/${poster.file}`;
+  return (
+    <img
+      src={asset(`${path}.webp`)}
+      srcSet={`${asset(`${path}-560.webp`)} 560w, ${asset(`${path}.webp`)} 1080w`}
+      sizes={widths}
+      alt={poster.alt}
+      width={poster.width}
+      height={poster.height}
+      className={`h-auto ${className}`}
+      {...rest}
+    />
+  );
+}
+
+// How the three posters at the top are fanned out.
+const fan = ["-rotate-[9deg] -translate-x-[36%] translate-y-[5%]", "rotate-[9deg] translate-x-[36%] translate-y-[5%]", ""];
+
+function Fan() {
+  const [front, left, right] = posters.filter((p) => p.hero);
+  if (!right) return null;
+  return (
+    <div className="relative mx-auto mt-14 aspect-[1/0.82] w-full max-w-[34rem] lg:mt-0" aria-hidden="true">
+      {[left, right, front].map((p, i) => (
+        <span key={p.file} className={`absolute inset-y-0 left-1/2 w-[62%] -ml-[31%] ${fan[i]}`}>
+          <Poster poster={{ ...p, alt: "" }} sizes="(min-width: 64rem) 21rem, 60vw" className="portrait-in w-full rounded-lg shadow-[0_24px_60px_-18px_rgb(50_6_0/0.75)]" style={{ animationDelay: `${i * 0.12}s` }} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 const widest = Math.max(...sizes.map((s) => s.width));
 
 /** The real sizes, all drawn to one scale so they can be compared. */
@@ -27,11 +60,14 @@ export default function Posters() {
       <section className="relative overflow-hidden">
         <span className="live light light-a -right-[12%] top-[-10rem] h-[50rem] w-[60rem] opacity-15 lg:opacity-80" />
         <span className="halftone absolute -right-[8%] hidden lg:block top-0 h-[40rem] w-[48rem]" />
-        <div className="wrap relative pb-20 pt-10 lg:pb-28 lg:pt-14">
+        <div className="wrap relative grid items-center gap-x-12 pb-20 pt-10 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-14">
+          <div>
           <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
-          <h1 className="display worn mt-6 max-w-[11ch] !text-[clamp(4rem,12vw,11rem)]" style={{ "--worn": `url(${asset("images/worn.png")})` }}>Posters that stop the scroll</h1>
+          <h1 className="display worn mt-6 max-w-[11ch] !text-[clamp(4rem,9.4vw,8.6rem)]" style={{ "--worn": `url(${asset("images/worn.png")})` }}>Posters that stop the scroll</h1>
           <p className="lead mt-8 max-w-[48ch] text-blush">Advertising for brands, products and events, designed so the message lands in a second or two.</p>
           <Link to="/contact?type=poster" className="btn btn-main mt-9">Send a poster brief <ArrowRight size={18} /></Link>
+          </div>
+          <Fan />
         </div>
       </section>
 
@@ -39,13 +75,14 @@ export default function Posters() {
         <section className="bg-crimson">
           <div className="wrap section">
             <h2 className="title">Recent posters</h2>
-            <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <p className="lead mt-5 max-w-[48ch] text-blush">I started with my own studio as the client. These were designed for Creative Labs, with AI assistance.</p>
+            <ul className="mt-12 grid items-start gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
               {posters.map((p) => (
-                <li key={p.src} className="rise-card">
-                  <a href={asset(p.src)} target="_blank" rel="noopener noreferrer" className="group block">
-                    <img src={asset(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" className="w-full rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5" />
-                    <span className="mt-4 block font-semibold">{p.title}</span>
-                    <span className="block text-blush">{p.note}</span>
+                <li key={p.file} className="rise-card">
+                  <a href={asset(`images/posters/${p.file}.webp`)} target="_blank" rel="noopener noreferrer" className="group block">
+                    <Poster poster={p} sizes="(min-width: 64rem) 26rem, (min-width: 40rem) 45vw, 90vw" loading="lazy" className="w-full rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5" />
+                    <span className="mt-4 block font-semibold group-hover:underline">{p.title}</span>
+                    <span className="block text-blush">{p.width} × {p.height}</span>
                   </a>
                 </li>
               ))}
