@@ -1,0 +1,46 @@
+import { useEffect, useState } from "react";
+
+const cities = [
+  { name: "Nairobi", country: "Kenya", zone: "Africa/Nairobi" },
+  { name: "Seoul", country: "South Korea", zone: "Asia/Seoul" },
+];
+
+const read = (zone) =>
+  new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone }).format(new Date());
+
+/** A pair of glasses showing the time in both cities. */
+export function Clocks({ className = "" }) {
+  const [times, setTimes] = useState(null);
+
+  useEffect(() => {
+    const tick = () => setTimes(cities.map((c) => read(c.zone)));
+    tick();
+    const id = setInterval(tick, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className={`relative grid grid-cols-2 gap-[9%] ${className}`}>
+      <svg viewBox="0 0 100 20" className="absolute left-1/2 top-[36%] w-[12%] -translate-x-1/2 overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path d="M0 18Q50-22 100 18" vectorEffect="non-scaling-stroke" />
+      </svg>
+      {cities.map((city, i) => {
+        const [h, m] = (times?.[i] ?? "00:00").split(":").map(Number);
+        const angle = ((h + m / 60) / 24) * 360;
+        return (
+          <div key={city.name} className="@container relative grid aspect-square place-items-center rounded-full border-2 border-current text-center">
+            {times && (
+              <span className="absolute inset-0" style={{ rotate: `${angle + 180}deg` }} aria-hidden="true">
+                <span className="absolute -top-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-gold" />
+              </span>
+            )}
+            <div>
+              <p className="text-[27cqw] font-[560] leading-none tracking-[-0.04em] tabular-nums">{times?.[i] ?? "--:--"}</p>
+              <p className="mt-[3cqw] text-[max(0.8rem,7cqw)] leading-tight">{city.name}<span className="block text-mist">{city.country}</span></p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
