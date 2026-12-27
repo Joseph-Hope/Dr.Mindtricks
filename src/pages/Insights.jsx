@@ -26,7 +26,7 @@ export default function Insights() {
         <p className="lead mt-8 max-w-[52ch] text-blush">Business, marketing, AI, technology and the habits behind good decisions.</p>
       </section>
 
-      <Link to={`/insights/${featured.slug}`} className="group block bg-crimson">
+      <Link to={`/insights/${featured.slug}`} className="group block bg-deep">
         <div className="wrap grid gap-x-16 gap-y-6 py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="title decoration-peach decoration-[3px] underline-offset-[0.14em] group-hover:underline">{featured.title}</h2>
           <div>

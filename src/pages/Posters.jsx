@@ -73,7 +73,7 @@ export default function Posters() {
       </section>
 
       {posters.length > 0 && (
-        <section className="bg-crimson">
+        <section className="bg-deep">
           <div className="wrap section">
             <h2 className="title">Recent posters</h2>
             <p className="lead mt-5 max-w-[48ch] text-blush">I started with my own studio as the client. These were designed for Creative Labs, with AI assistance.</p>
@@ -103,7 +103,7 @@ export default function Posters() {
         </div>
       </section>
 
-      <section className="bg-crimson">
+      <section className="bg-deep">
         <div className="wrap section grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.5fr]">
           <h2 className="title">What I can design</h2>
           <ul className="lead grid gap-x-12 sm:grid-cols-2">

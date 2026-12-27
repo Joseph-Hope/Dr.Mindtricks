@@ -92,12 +92,13 @@ export const projects = [
       "Enquiry form that opens in WhatsApp or email",
       "Articles written as simple text files",
       "Live animation with a pause button",
+      "Dark mode in black and purple",
       "Support for reduced motion and keyboard use",
     ],
     process: [
       { title: "Keep what was good", text: "The portrait, the facts and the Think, Create, Grow idea stayed. Everything borrowed from the template went." },
-      { title: "Find the look", text: "The first version was navy with glass panels. The second kept the glass and moved to orange, red and white, with headlines that feel like printed posters." },
-      { title: "Let the portrait do the work", text: "The glasses became the main idea. Their reflections change with Think, Create and Grow, and they return as clocks for Nairobi and Seoul." },
+      { title: "Find the look", text: "The first version was navy with glass panels. The second kept the glass and moved to red, orange, black and white, with headlines that feel like printed posters." },
+      { title: "Let the portrait do the work", text: "The glasses became the main idea. Their reflections change with Think, Create and Grow, and they return as clocks for New York, Nairobi and Seoul." },
       { title: "Check it like a visitor", text: "Pages were tested on phone, tablet and desktop sizes, with the forms, the motion settings and slow devices in mind." },
     ],
     screens: [

@@ -22,14 +22,14 @@ export default function Products() {
             <div className="wrap grid gap-x-20 gap-y-10 py-[clamp(3.5rem,8vw,7rem)] lg:grid-cols-[1.25fr_1fr]">
               <div>
                 <p className="tag">{statuses[p.status].label}</p>
-                <h2 className="display mt-6 !text-[clamp(3rem,7vw,6.5rem)] text-red">{p.name}</h2>
+                <h2 className="display mt-6 !text-[clamp(3rem,7vw,6.5rem)] text-mark">{p.name}</h2>
                 <p className="mt-6 max-w-[34ch] text-[clamp(1.3rem,2vw,1.7rem)] leading-[1.35]">{p.line}</p>
               </div>
               <div className="lg:pt-14">
                 <p className="lead text-clay">{p.description}</p>
                 <ul className="mt-6">
                   {p.points.map((point) => (
-                    <li key={point} className="flex gap-3 border-t border-paper-line py-3"><Check size={20} className="mt-1 shrink-0 text-red" aria-hidden="true" />{point}</li>
+                    <li key={point} className="flex gap-3 border-t border-paper-line py-3"><Check size={20} className="mt-1 shrink-0 text-mark" aria-hidden="true" />{point}</li>
                   ))}
                 </ul>
                 <p className="border-t border-paper-line pt-3 font-semibold">{p.price}</p>
@@ -43,7 +43,7 @@ export default function Products() {
         ))}
       </div>
 
-      <section className="bg-crimson">
+      <section className="bg-deep">
         <div className="wrap grid gap-x-20 gap-y-8 py-16 md:grid-cols-[1fr_1.4fr]">
           <h2 className="heading">What the labels mean</h2>
           <dl>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
+// West to east.
 const cities = [
+  { name: "New York", country: "USA", zone: "America/New_York" },
   { name: "Nairobi", country: "Kenya", zone: "Africa/Nairobi" },
   { name: "Seoul", country: "South Korea", zone: "Asia/Seoul" },
 ];
@@ -8,7 +10,7 @@ const cities = [
 const read = (zone) =>
   new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone }).format(new Date());
 
-/** A pair of glasses showing the time in both cities. */
+/** The lenses from the portrait, joined by their bridges, each showing the time in one city. */
 export function Clocks({ className = "" }) {
   const [times, setTimes] = useState(null);
   const [second, setSecond] = useState(0);
@@ -22,12 +24,14 @@ export function Clocks({ className = "" }) {
   }, []);
 
   return (
-    <div className={`relative grid w-full grid-cols-2 gap-[9%] ${className}`}>
+    <div className={`relative grid w-full grid-cols-3 gap-[5.5%] ${className}`}>
       <span className="live light light-a -left-[12%] -top-[20%] h-[130%] w-[62%]" />
       <span className="live light light-b -bottom-[30%] -right-[10%] h-[120%] w-[56%]" />
-      <svg viewBox="0 0 100 20" className="absolute left-1/2 top-[36%] w-[12%] -translate-x-1/2 overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" strokeOpacity="0.45" aria-hidden="true">
-        <path d="M0 18Q50-22 100 18" vectorEffect="non-scaling-stroke" />
-      </svg>
+      {["33.33%", "66.67%"].map((left) => (
+        <svg key={left} viewBox="0 0 100 20" className="absolute top-[36%] w-[7.5%] -translate-x-1/2 overflow-visible" style={{ left }} fill="none" stroke="currentColor" strokeWidth="2" strokeOpacity="0.45" aria-hidden="true">
+          <path d="M0 18Q50-22 100 18" vectorEffect="non-scaling-stroke" />
+        </svg>
+      ))}
       {cities.map((city, i) => {
         const [h, m] = (times?.[i] ?? "00:00").split(":").map(Number);
         const angle = ((h + m / 60) / 24) * 360;
@@ -45,7 +49,7 @@ export function Clocks({ className = "" }) {
             )}
             <div>
               <p className="text-[27cqw] font-medium leading-none tracking-[-0.04em] tabular-nums">{times?.[i] ?? "--:--"}</p>
-              <p className="mt-[3cqw] text-[max(0.8rem,7cqw)] leading-tight">{city.name}<span className="block text-blush">{city.country}</span></p>
+              <p className="mt-[3cqw] text-[max(0.78rem,7.5cqw)] leading-tight">{city.name}<span className="block text-blush">{city.country}</span></p>
             </div>
           </div>
         );

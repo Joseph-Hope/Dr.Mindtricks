@@ -43,7 +43,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
-      <a href="#main" className="fixed left-4 top-0 z-[60] -translate-y-full bg-peach px-4 py-3 font-semibold text-ink focus:translate-y-4">Skip to content</a>
+      <a href="#main" className="fixed left-4 top-0 z-[60] -translate-y-full bg-peach px-4 py-3 font-semibold text-night focus:translate-y-4">Skip to content</a>
       <Header />
       <main id="main" key={pathname} className="page">
         <Routes>

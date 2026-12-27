@@ -10,6 +10,10 @@
     <script>
       document.documentElement.classList.add("js");
       try {
+        const saved = localStorage.getItem("theme");
+        const night = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", night);
+        if (night) document.querySelector('meta[name="theme-color"]').content = "#08060d";
         if (localStorage.getItem("motion") === "paused") document.documentElement.classList.add("still");
       } catch {}
     </script>
