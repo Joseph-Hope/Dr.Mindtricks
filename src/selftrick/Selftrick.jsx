@@ -38,7 +38,7 @@ const features = [
 export default function Selftrick() {
   return (
     <>
-      <section className="overflow-hidden bg-crimson">
+      <section className="overflow-hidden bg-deep">
         <div className="wrap grid items-center gap-12 py-14 lg:min-h-[40rem] lg:grid-cols-[1.15fr_1fr] lg:py-20">
           <div>
             <p className="tag text-xl">Selftrick</p>
@@ -102,7 +102,7 @@ export default function Selftrick() {
         </div>
       </section>
 
-      <section className="bg-crimson">
+      <section className="bg-deep">
         <div className="wrap section grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <h2 className="title">What is planned</h2>

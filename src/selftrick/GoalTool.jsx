@@ -46,7 +46,7 @@ export function GoalTool() {
         </form>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl bg-crimson p-3 text-white sm:p-6 lg:min-h-[36rem]">
+      <div className="relative overflow-hidden rounded-3xl bg-deep p-3 text-white sm:p-6 lg:min-h-[36rem]">
         <PathArt className="absolute -right-1/4 top-0 h-full w-[150%]" />
         <div className="glass glass-dark relative rounded-2xl p-6 sm:p-8 lg:h-full">
         {plan ? (

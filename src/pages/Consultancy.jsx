@@ -33,7 +33,7 @@ export default function Consultancy() {
             {areas.map((a) => (
               <div key={a.title} className="rise grid gap-x-16 gap-y-4 border-t border-paper-line py-9 lg:grid-cols-[1fr_1.3fr]">
                 <div>
-                  <h3 className="title !text-[clamp(2rem,3.4vw,3rem)] text-red">{a.title}</h3>
+                  <h3 className="title !text-[clamp(2rem,3.4vw,3rem)] text-mark">{a.title}</h3>
                   <p className="mt-3 max-w-[36ch] text-clay">{a.line}</p>
                 </div>
                 <ul className="lead grid content-start gap-x-10 gap-y-2 sm:grid-cols-2">

@@ -9,7 +9,7 @@ export function Footer() {
   const onContact = useLocation().pathname.startsWith("/contact");
 
   return (
-    <footer className="overflow-x-clip bg-red">
+    <footer className="overflow-x-clip bg-field">
       {!onContact && (
         <section className="section wrap grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div>
@@ -22,12 +22,13 @@ export function Footer() {
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-line"><WhatsAppIcon size={18} /> WhatsApp</a>
             </div>
           </div>
-          <Clocks className="mx-auto max-w-[36rem]" />
+          <Clocks className="mx-auto max-w-[42rem]" />
         </section>
       )}
 
+      <div className="bg-deep">
       <div className="wrap">
-        <div className="flex flex-col gap-10 border-t border-white/25 py-12 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="font-semibold">{siteConfig.studio}</p>
             <p className="mt-1 text-blush">Think. Create. Grow.</p>
@@ -46,6 +47,7 @@ export function Footer() {
           </nav>
         </div>
         <p className="pb-10 text-[0.95rem] text-blush" suppressHydrationWarning>© {new Date().getFullYear()} {siteConfig.studio}</p>
+      </div>
       </div>
     </footer>
   );

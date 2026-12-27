@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { LensMark } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const navItems = [
   { to: "/", label: "Home" },
@@ -37,13 +38,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 px-[clamp(0.75rem,2.6vw,2rem)] pt-3">
-      <div className="glass glass-nav mx-auto flex h-16 max-w-[82rem] items-center justify-between gap-6 rounded-full pl-5 pr-2 sm:pl-6">
-        <Link to="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[1.12rem] font-semibold tracking-[-0.01em] [font-stretch:110%]">
+      <div className="glass glass-nav mx-auto flex h-16 max-w-[82rem] items-center justify-between gap-1 rounded-full pl-4 pr-1 sm:gap-2 sm:pl-6 sm:pr-2">
+        <Link to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[1.05rem] sm:gap-3 sm:text-[1.12rem] font-semibold tracking-[-0.01em] [font-stretch:110%]">
           <LensMark className="h-[1.1rem]" />
           Dr. Mindtricks
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-[clamp(1rem,1.9vw,1.9rem)] nav:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-[clamp(0.9rem,1.8vw,1.9rem)] nav:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -59,9 +60,12 @@ export function Header() {
           </Link>
         </nav>
 
+        <div className="flex shrink-0 items-center">
+        <ThemeToggle />
         <button type="button" className="grid h-12 w-12 place-items-center nav:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
+        </div>
       </div>
 
       <AnimatePresence>

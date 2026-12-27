@@ -40,13 +40,13 @@ export default function About() {
         <span className="live light light-a bottom-[-10rem] left-[calc(50%-17rem)] h-[40rem] w-[40rem] opacity-60 lg:left-auto lg:right-[-6rem] lg:h-[54rem] lg:w-[58rem]" />
         <div className="wrap relative grid items-end gap-10 pt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pt-16">
           <div className="pb-4 lg:pb-24">
-            <h1 className="display text-red">I like problems that need more than one skill</h1>
+            <h1 className="display text-mark">I like problems that need more than one skill</h1>
             <p className="lead mt-8 max-w-[52ch] text-clay">
               I&rsquo;m a software engineer and creative designer. I build web-based products, design how they look and feel, and work out how people will find them. I enjoy taking an idea that is still fuzzy and turning it into something you can use.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
-            <img src={asset("images/portrait.webp")} alt="" className="live ghost absolute bottom-0 right-[-8%] w-[116%] max-w-none opacity-20 mix-blend-multiply sepia saturate-[5] hue-rotate-[-22deg] lg:right-[-18%] lg:w-[116%]" />
+            <img src={asset("images/portrait.webp")} alt="" className="live ghost absolute bottom-0 right-[-8%] w-[116%] max-w-none opacity-20 mix-blend-multiply sepia saturate-[5] hue-rotate-[-22deg] dark:mix-blend-screen dark:hue-rotate-[225deg] lg:right-[-18%] lg:w-[116%]" />
             <LensPortrait eager sizes="(min-width: 64rem) 36rem, 26rem" />
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-crimson">
+      <section className="bg-deep">
         <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-2">
           <div>
             <h2 className="title">Kenya, South Korea and the space between</h2>

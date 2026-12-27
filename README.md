@@ -21,7 +21,7 @@ npm test         # check the forms, the goal tool and article files
 | Products | `src/content/products.js` |
 | Stages, such as Concept or Live | `src/content/status.js` |
 | Articles | `src/content/insights/` |
-| Colours and type | `src/index.css` |
+| Colours and type | `src/index.css`. Day colours are in `@theme`, night colours in `.dark` |
 
 ### Add a project
 

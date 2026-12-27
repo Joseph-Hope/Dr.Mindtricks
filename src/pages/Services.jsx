@@ -11,7 +11,7 @@ function Service({ service, pillar, startOpen }) {
     <details open={startOpen} className="rise group border-t border-paper-line">
       <summary className="flex list-none items-start justify-between gap-6 py-6">
         <span>
-          <h3 className="heading transition-colors group-hover:text-red">{service.name}</h3>
+          <h3 className="heading transition-colors group-hover:text-mark">{service.name}</h3>
           <span className="mt-2 block max-w-[60ch] text-pretty text-clay">{service.summary}</span>
         </span>
         <Plus size={24} strokeWidth={1.5} className="mt-1 shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
@@ -56,7 +56,7 @@ export default function Services() {
             <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[0.8fr_1fr]">
               <div className="lg:sticky lg:top-32 lg:self-start">
                 <div>
-                  <p className="font-semibold text-red">{p.number}</p>
+                  <p className="font-semibold text-mark">{p.number}</p>
                   <h2 className={`mt-3 text-[clamp(4.5rem,9vw,8rem)] font-semibold leading-[0.85] tracking-[-0.045em] widen w-${p.id}`}>{p.name}</h2>
                   <p className="heading mt-6">{p.title}</p>
                   <p className="mt-2 max-w-[36ch] text-clay">{p.line}</p>

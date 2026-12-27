@@ -105,7 +105,7 @@ export default function Project() {
       )}
 
       {next !== project && (
-        <Link to={`/projects/${next.slug}`} className="group block bg-crimson">
+        <Link to={`/projects/${next.slug}`} className="group block bg-deep">
           <div className="wrap flex items-center justify-between gap-6 py-12 md:py-16">
             <p><span className="block text-blush">Next project</span><span className="title mt-1 block">{next.title}</span></p>
             <ArrowRight size={40} className="shrink-0 transition-transform duration-300 group-hover:translate-x-2" />

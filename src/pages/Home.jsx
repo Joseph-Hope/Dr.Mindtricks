@@ -81,7 +81,7 @@ function Hero() {
 
         </div>
 
-        <div className="glass mt-10 grid grid-cols-3 [--tint:rgb(120_14_4/0.64)] rounded-3xl p-2 lg:mt-4" onMouseLeave={release} onBlur={release}>
+        <div className="glass mt-10 grid grid-cols-3 [--tint:var(--glass-dock)] rounded-3xl p-2 lg:mt-4" onMouseLeave={release} onBlur={release}>
             {words.map((w) => (
               <button
                 key={w.id}
@@ -105,7 +105,7 @@ function Hero() {
 function Ticker() {
   const names = pillars.flatMap((p) => p.services.map((s) => s.name));
   return (
-    <div className="overflow-hidden bg-orange py-4 text-ink" aria-hidden="true">
+    <div className="overflow-hidden bg-band py-4 text-band-ink" aria-hidden="true">
       <div className="live ticker flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} className="flex shrink-0">
@@ -133,7 +133,7 @@ function Pillars() {
           {pillars.map((p) => (
             <div key={p.id}>
               <Link to={`/services#${p.id}`} className="rise group grid items-center gap-x-10 gap-y-4 border-t border-paper-line py-8 md:grid-cols-[1.05fr_1fr_auto] md:py-10">
-                <span className={`text-[clamp(4rem,10.5vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.045em] widen transition-colors duration-300 group-hover:text-red w-${p.id}`}>{p.name}</span>
+                <span className={`text-[clamp(4rem,10.5vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.045em] widen transition-colors duration-300 group-hover:text-mark w-${p.id}`}>{p.name}</span>
                 <span>
                   <span className="heading block">{p.title}</span>
                   <span className="mt-2 block text-pretty text-clay">{p.services.slice(0, 4).map((s) => s.name).join(", ")} and more.</span>
@@ -189,7 +189,7 @@ function Featured() {
 
 function SelftrickIntro() {
   return (
-    <section className="overflow-hidden bg-crimson">
+    <section className="overflow-hidden bg-deep">
       <div className="wrap section grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 className="title">Meet Selftrick, a clearer way to plan what comes next</h2>
