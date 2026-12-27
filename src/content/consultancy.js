@@ -6,14 +6,14 @@ export const areas = [
   { title: "International business", line: "Look at Kenya and South Korea with both in view.", items: ["Kenya–South Korea opportunities", "International market research", "Digital market entry", "Distributor and partnership strategy"] },
 ];
 
-// price: leave "" to show "Priced after we talk", or write one, such as "KSh 5,000".
+// price: leave "" to show "Priced after we talk", or write one, such as "US$50".
 // terms: how it is paid. promise: what the client can hold you to. Leave either "" to hide it.
 export const packages = [
   {
     name: "Starter Consultation",
     fits: "You have a question and want a clear next step.",
     includes: ["A 90-minute working session", "A first look at your business and online presence", "Your best digital growth opportunities, in order", "A one-page action plan within 3 working days"],
-    price: "KSh 7,500",
+    price: "US$60",
     terms: "Taken off the price of Growth Strategy if you go ahead within 30 days.",
     promise: "If the session gives you no clear next step, tell me that day and I refund you in full.",
   },
@@ -21,7 +21,7 @@ export const packages = [
     name: "Growth Strategy",
     fits: "You are ready to grow and need a plan to follow.",
     includes: ["Business, marketing and competitor analysis", "A digital strategy with your main channels chosen", "One campaign planned and ready to run", "A 90-day growth roadmap", "A check-in call 30 days later"],
-    price: "KSh 65,000",
+    price: "US$500",
     terms: "Half to start, half when you receive the roadmap.",
     promise: "I show you the analysis first. If you don’t want to continue, stop there and the second half is never charged.",
   },
@@ -29,7 +29,7 @@ export const packages = [
     name: "Digital Transformation",
     fits: "The way you work needs better tools behind it.",
     includes: ["A review of how work gets done today", "A new or rebuilt business website", "One AI or workflow automation", "Training for your team", "30 days of support after launch"],
-    price: "From KSh 180,000",
+    price: "From US$1,400",
     terms: "Paid in stages, with a fixed price agreed before work starts.",
     promise: "You see each stage working before you pay for the next one.",
   },
