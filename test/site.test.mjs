@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import { parseArticle } from "../scripts/article.mjs";
 import { composeEnquiry, enquiryTypes } from "../src/lib/enquiry.js";
-import { blockers, buildPlan } from "../src/mindguide/plan.js";
+import { products } from "../src/content/products.js";
+import { categoryLabel, getProject, projectKinds, projects } from "../src/content/projects.js";
+import { pillars } from "../src/content/services.js";
+import { statuses } from "../src/content/status.js";
+import { blockers, buildPlan } from "../src/selftrick/plan.js";
 
 test("an enquiry keeps what was typed and leaves out empty fields", () => {
   const text = composeEnquiry("website", { name: " Amina ", organisation: " ", message: "Hi & hello" });
@@ -32,4 +37,20 @@ test("articles are read, and mistakes are named", () => {
   assert.match(article.html, /<h2>Hi<\/h2>/);
   assert.throws(() => parseArticle("no details", "/x/a.md"), /a\.md must start/);
   assert.throws(() => parseArticle("---\ntitle: T\n---\nText", "/x/a.md"), /missing "summary"/);
+});
+
+test("content only points at things that exist", () => {
+  const files = projects.flatMap((p) => [p.cover, ...(p.screens ?? []).map((s) => s.src)]);
+  for (const file of files) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
+  for (const p of projects) {
+    assert.ok(statuses[p.status] && projectKinds[p.kind], p.slug);
+    assert.ok(p.categories.every(categoryLabel), p.slug);
+  }
+  for (const p of products) assert.ok(statuses[p.status] && (!p.project || getProject(p.project)), p.id);
+  const enquiries = enquiryTypes.map((t) => t.id);
+  for (const pillar of pillars)
+    for (const s of pillar.services) {
+      assert.ok(enquiries.includes(s.enquiry ?? pillar.enquiry), s.name);
+      assert.ok(!s.project || getProject(s.project), s.name);
+    }
 });

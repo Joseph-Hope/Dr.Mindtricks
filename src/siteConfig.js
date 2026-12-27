@@ -20,8 +20,8 @@ export const siteConfig = {
   // opens the contact form with the consultation option chosen.
   bookingUrl: "",
 
-  // Address of the MindGuide app once it is live.
-  mindguideAppUrl: "",
+  // Address of the Selftrick app once it is live.
+  selftrickAppUrl: "",
 };
 
 export const whatsappLink = (message = siteConfig.whatsappMessage) =>

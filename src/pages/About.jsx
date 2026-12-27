@@ -16,7 +16,7 @@ const journey = [
   },
   {
     title: "Creative Labs",
-    text: "Dr. Mindtricks Creative Labs brings these together in one place, for client work and for products of my own such as MindGuide.",
+    text: "Dr. Mindtricks Creative Labs brings these together in one place, for client work and for products of my own such as Selftrick.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function About() {
           <div>
             <h2 className="title">Where this is going</h2>
             <p className="lead mt-6 max-w-[48ch] text-blush">
-              I want Creative Labs to grow into a home for useful digital products, starting with MindGuide, alongside work with businesses that want to grow through technology and good design. When I&rsquo;m away from the screen, you&rsquo;ll find me at the piano.
+              I want Creative Labs to grow into a home for useful digital products, starting with Selftrick, alongside work with businesses that want to grow through technology and good design. When I&rsquo;m away from the screen, you&rsquo;ll find me at the piano.
             </p>
           </div>
         </div>

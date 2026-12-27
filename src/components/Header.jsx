@@ -9,7 +9,7 @@ export const navItems = [
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
-  { to: "/mindguide", label: "MindGuide" },
+  { to: "/products", label: "Products" },
   { to: "/insights", label: "Insights" },
   { to: "/contact", label: "Contact" },
 ];

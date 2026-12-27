@@ -3,13 +3,16 @@ import { useSearchParams } from "react-router";
 import { Mail } from "lucide-react";
 import { Clocks } from "../components/Clocks";
 import { InstagramIcon, WhatsAppIcon } from "../components/Icons";
+import { sizes } from "../content/posters";
 import { composeEnquiry, enquiryTypes } from "../lib/enquiry";
 import { instagramLink, siteConfig, whatsappLink } from "../siteConfig";
 
-const empty = { name: "", organisation: "", website: "", timeline: "", availability: "", message: "" };
+const empty = { name: "", organisation: "", website: "", size: "", timeline: "", availability: "", message: "" };
 
 const prompts = {
   project: "What do you need, and what should it achieve?",
+  poster: "What is it for, who should see it, and what must it say?",
+  consultancy: "What is happening in the business, and what would you like to change?",
   business: "What do you have in mind?",
   consultation: "What would you like to talk through?",
   general: "Your message",
@@ -17,6 +20,8 @@ const prompts = {
 
 const fieldsFor = {
   project: ["organisation", "website", "timeline"],
+  poster: ["organisation", "size", "timeline"],
+  consultancy: ["organisation", "website", "availability"],
   business: ["organisation", "website"],
   consultation: ["availability"],
   general: [],
@@ -108,6 +113,16 @@ export default function Contact() {
                 <input {...bind("website")} />
               </div>
             )}
+            {extra.includes("size") && (
+              <div>
+                <label className="label" htmlFor="size">Size</label>
+                <select {...bind("size")}>
+                  <option value="">Not sure yet</option>
+                  {sizes.map((s) => <option key={s.name}>{`${s.name} (${s.width} × ${s.height})`}</option>)}
+                  <option>Print or another size</option>
+                </select>
+              </div>
+            )}
             {extra.includes("timeline") && (
               <div>
                 <label className="label" htmlFor="timeline">When do you need it?</label>
@@ -130,6 +145,7 @@ export default function Contact() {
           <div>
             <label className="label" htmlFor="message">{prompts[kind]}</label>
             <textarea {...bind("message")} required rows={6} />
+            {kind === "poster" && <p className="mt-2 text-blush">You can send photos, your logo and examples in the chat afterwards.</p>}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

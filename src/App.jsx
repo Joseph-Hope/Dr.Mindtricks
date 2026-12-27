@@ -12,9 +12,12 @@ import Projects from "./pages/Projects";
 import Project from "./pages/Project";
 import Insights from "./pages/Insights";
 import Insight from "./pages/Insight";
+import Consultancy from "./pages/Consultancy";
+import Posters from "./pages/Posters";
+import Products from "./pages/Products";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import MindGuide from "./mindguide/MindGuide";
+import Selftrick from "./selftrick/Selftrick";
 
 function usePageChange() {
   const { pathname, hash } = useLocation();
@@ -47,9 +50,12 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/consultancy" element={<Consultancy />} />
+          <Route path="/services/posters" element={<Posters />} />
+          <Route path="/products" element={<Products />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<Project />} />
-          <Route path="/mindguide" element={<MindGuide />} />
+          <Route path="/selftrick" element={<Selftrick />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/insights/:slug" element={<Insight />} />
           <Route path="/contact" element={<Contact />} />

@@ -24,7 +24,7 @@ export function GoalTool() {
     <div className="grid gap-x-20 gap-y-14 lg:grid-cols-2">
       <div>
         <h2 className="title">Try it with one goal</h2>
-        <p className="lead mt-5 max-w-[46ch] text-clay">This small tool shows the idea behind MindGuide. It uses simple rules, not AI, and nothing you type leaves your browser.</p>
+        <p className="lead mt-5 max-w-[46ch] text-clay">This small tool shows the idea behind Selftrick. It uses simple rules, not AI, and nothing you type leaves your browser.</p>
         <form onSubmit={submit} className="mt-10 space-y-8">
           <div>
             <label className="label" htmlFor="goal">What do you want to do?</label>

@@ -2,5 +2,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/mindguide", "destination": "/selftrick", "permanent": true },
+    { "source": "/projects/mindguide", "destination": "/projects/selftrick", "permanent": true }
+  ]
 }

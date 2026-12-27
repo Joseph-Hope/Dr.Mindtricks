@@ -13,15 +13,19 @@ npm test         # check the forms, the goal tool and article files
 
 | To change | Edit |
 | --- | --- |
-| Email, WhatsApp, Instagram, booking link, MindGuide app link | `src/siteConfig.js` |
+| Email, WhatsApp, Instagram, booking link, Selftrick app link | `src/siteConfig.js` |
 | Projects | `src/content/projects.js` |
 | Services | `src/content/services.js` |
+| Consultancy areas, packages and prices | `src/content/consultancy.js` |
+| Poster sizes, process and gallery | `src/content/posters.js` |
+| Products | `src/content/products.js` |
+| Stages, such as Concept or Live | `src/content/status.js` |
 | Articles | `src/content/insights/` |
 | Colours and type | `src/index.css` |
 
 ### Add a project
 
-Put a cover image in `public/images` (1600 x 1000 works well), then copy a block in `src/content/projects.js` and change the values. The project gets its own page, and its category appears in the filter.
+Put a cover image in `public/images` (1600 x 1000 works well), then copy a block in `src/content/projects.js` and change the values. The project gets its own page, and its category appears in the filter. Leave out `outcome`, `screens` and `links` until they are real.
 
 ### Add an article
 
@@ -47,7 +51,7 @@ Business and entrepreneurship, Marketing strategies, Artificial intelligence, Te
 ## How it is organised
 
 - `src/pages` has one file per page, and `src/components` has the shared parts.
-- `src/mindguide` holds everything for MindGuide, so it can become its own app later.
+- `src/selftrick` holds everything for Selftrick, so it can become its own app later.
 - `src/lib/enquiry.js` prepares every enquiry. Connect a form service or API here.
 - `scripts/prerender.mjs` writes a finished HTML file for every page during the build, for search engines and link previews.
 

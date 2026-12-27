@@ -15,15 +15,27 @@ const pages = {
   },
   "/services": {
     title: `Services | ${studio}`,
-    description: "Marketing, website development, UI/UX, graphic design, video, automation and strategy. See what each service solves and what you receive.",
+    description: "Consultancy, marketing, website development, UI/UX, poster design, video, automation and strategy. See what each service solves and what you receive.",
+  },
+  "/services/consultancy": {
+    title: `Business consultancy | ${studio}`,
+    description: "Business, marketing and technology consultancy for growing businesses in Kenya, South Korea and beyond. See the areas, packages and process.",
+  },
+  "/services/posters": {
+    title: `Poster and advertising design | ${studio}`,
+    description: "Advertising posters, product adverts, flyers and social media designs. See the sizes, the process and how to send a brief.",
+  },
+  "/products": {
+    title: `Products | ${studio}`,
+    description: "Digital products by Dr. Mindtricks Creative Labs, each with its real stage: Selftrick and a free goal breakdown tool.",
   },
   "/projects": {
     title: `Projects | ${studio}`,
     description: "Websites, products and creative work by Dr. Mindtricks.",
   },
-  "/mindguide": {
-    title: "MindGuide | Understand yourself, then plan the way",
-    description: "MindGuide is a self-development and decision-support app in the making. Try the goal breakdown tool.",
+  "/selftrick": {
+    title: "Selftrick | Understand yourself, then plan the way",
+    description: "Selftrick is a personal development and planning platform being designed for people who think in different ways. Try the goal breakdown tool.",
   },
   "/insights": {
     title: `Insights | ${studio}`,
