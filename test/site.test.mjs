@@ -42,7 +42,10 @@ test("articles are read, and mistakes are named", () => {
 
 test("content only points at things that exist", () => {
   const files = projects.flatMap((p) => [p.cover, ...(p.screens ?? []).map((s) => s.src)]);
-  for (const p of posters) files.push(`/images/posters/${p.file}.webp`, `/images/posters/${p.file}-560.webp`);
+  for (const p of posters) {
+    files.push(`/images/posters/${p.file}.webp`, `/images/posters/${p.file}-560.webp`);
+    if (p.motion) files.push(`/video/posters/${p.file}.mp4`);
+  }
   for (const file of files) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
   for (const p of projects) {
     assert.ok(statuses[p.status] && projectKinds[p.kind], p.slug);

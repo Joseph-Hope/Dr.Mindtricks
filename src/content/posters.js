@@ -23,18 +23,19 @@ export const steps = [
 
 // Finished posters, in the order shown. Each needs two files in /public/images/posters:
 // <file>.webp at full size and <file>-560.webp, 560 pixels wide.
+// motion: true plays a silent loop from /public/video/posters/<file>.mp4 while the poster is on screen.
 // hero: true also shows it at the top of the page (three work best).
 export const posters = [
-  { file: "create", title: "Create", alt: "The word Create in giant red letters behind Dr. Mindtricks in an orange jacket", width: 1080, height: 1350, hero: true },
-  { file: "the-time-is-now", title: "The time is now", alt: "The words The time is now, with an alarm clock as the letter O above Dr. Mindtricks at a desk", width: 1080, height: 1350, hero: true },
-  { file: "great-minds", title: "Great minds", alt: "The words Great minds in large serif letters behind a dark portrait of Dr. Mindtricks", width: 1080, height: 1350, hero: true },
-  { file: "you-stopped-scrolling", title: "You stopped scrolling", alt: "The words You stopped scrolling above a torn-paper cut-out of Dr. Mindtricks", width: 1080, height: 1350 },
-  { file: "mindtricks-cover", title: "Mindtricks cover", alt: "Magazine-style cover titled Mindtricks, with Dr. Mindtricks looking at the reader", width: 1080, height: 1350 },
-  { file: "every-customer-is-watching", title: "Every customer is watching", alt: "Torn red paper opening on a pair of eyes drawn in fine lines, like a banknote", width: 1080, height: 1350 },
-  { file: "likes-dont-pay-rent", title: "Likes don't pay rent", alt: "Dr. Mindtricks leaning over the words Likes don't pay rent, beside a crossed-out heart", width: 1080, height: 1350 },
-  { file: "selftrick-coming-soon", title: "Selftrick: start small", alt: "Selftrick poster with the words Big goal? Start small, and an early design of the app on a phone", width: 1080, height: 1350 },
-  { file: "your-website-stays-open", title: "Your website stays open", alt: "The words You close at six, your website doesn't, over city lights at night", width: 1080, height: 1350 },
-  { file: "think-create-grow", title: "Think. Create. Grow.", alt: "The words Think, Create, Grow, each wider than the last, above Dr. Mindtricks in round glasses", width: 1080, height: 1350 },
-  { file: "meet-the-maker", title: "Meet the maker", alt: "Dr. Mindtricks leaning on a chair in front of five tall photo strips, labelled designer, marketer and developer", width: 1080, height: 1350 },
-  { file: "now-booking", title: "Now booking", alt: "Story-sized poster with the words Now booking, spotlights and portraits in metal frames", width: 1080, height: 1920 },
+  { file: "create", title: "Create", alt: "The word Create in giant red letters behind Dr. Mindtricks in an orange jacket", width: 1080, height: 1350, motion: true, hero: true },
+  { file: "the-time-is-now", title: "The time is now", alt: "The words The time is now, with an alarm clock as the letter O above Dr. Mindtricks at a desk", width: 1080, height: 1350, motion: true, hero: true },
+  { file: "great-minds", title: "Great minds", alt: "The words Great minds in large serif letters behind a dark portrait of Dr. Mindtricks", width: 1080, height: 1350, motion: true, hero: true },
+  { file: "you-stopped-scrolling", title: "You stopped scrolling", alt: "The words You stopped scrolling above a torn-paper cut-out of Dr. Mindtricks", width: 1080, height: 1350, motion: true },
+  { file: "mindtricks-cover", title: "Mindtricks cover", alt: "Magazine-style cover titled Mindtricks, with Dr. Mindtricks looking at the reader", width: 1080, height: 1350, motion: true },
+  { file: "every-customer-is-watching", title: "Every customer is watching", alt: "Torn red paper opening on a pair of eyes drawn in fine lines, like a banknote", width: 1080, height: 1350, motion: true },
+  { file: "likes-dont-pay-rent", title: "Likes don't pay rent", alt: "Dr. Mindtricks leaning over the words Likes don't pay rent, beside a crossed-out heart", width: 1080, height: 1350, motion: true },
+  { file: "selftrick-coming-soon", title: "Selftrick: start small", alt: "Selftrick poster with the words Big goal? Start small, and an early design of the app on a phone", width: 1080, height: 1350, motion: true },
+  { file: "your-website-stays-open", title: "Your website stays open", alt: "The words You close at six, your website doesn't, over city lights at night", width: 1080, height: 1350, motion: true },
+  { file: "think-create-grow", title: "Think. Create. Grow.", alt: "The words Think, Create, Grow, each wider than the last, above Dr. Mindtricks in round glasses", width: 1080, height: 1350, motion: true },
+  { file: "meet-the-maker", title: "Meet the maker", alt: "Dr. Mindtricks leaning on a chair in front of five tall photo strips, labelled designer, marketer and developer", width: 1080, height: 1350, motion: true },
+  { file: "now-booking", title: "Now booking", alt: "Story-sized poster with the words Now booking, spotlights and portraits in metal frames", width: 1080, height: 1920, motion: true },
 ];

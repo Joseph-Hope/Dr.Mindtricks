@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { MotionPoster } from "../components/MotionPoster";
 import { Steps } from "../components/Steps";
 import { asset } from "../lib/asset";
 import { kinds, posters, sizes, steps } from "../content/posters";
@@ -80,7 +81,10 @@ export default function Posters() {
               {posters.map((p) => (
                 <li key={p.file} className="rise-card">
                   <a href={asset(`images/posters/${p.file}.webp`)} target="_blank" rel="noopener noreferrer" className="group block">
-                    <Poster poster={p} sizes="(min-width: 64rem) 26rem, 45vw" loading="lazy" className="w-full rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5" />
+                    <span className="relative block overflow-hidden rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5">
+                      <Poster poster={p} sizes="(min-width: 64rem) 26rem, 45vw" loading="lazy" className="w-full" />
+                      {p.motion && <MotionPoster src={`video/posters/${p.file}.mp4`} />}
+                    </span>
                     <span className="mt-4 block font-semibold leading-snug group-hover:underline">{p.title}</span>
                     <span className="block text-blush">{p.width} × {p.height}</span>
                   </a>
