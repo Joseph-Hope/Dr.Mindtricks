@@ -57,6 +57,7 @@
   @media (min-width: 40rem) { .poster { --u: 7.5rem; } }
   @media (min-width: 64rem) { .poster { --u: min(10.2vw, 9.4rem, 16.4svh); } }
 
+  .halftone-fill { background-image: radial-gradient(circle, rgb(255 236 214 / 0.42) 1.2px, transparent 1.7px); background-size: 9px 9px; }
   .halftone { background: radial-gradient(circle, rgb(255 236 214 / 0.5) 1px, transparent 1.4px) 0 0 / 7px 7px; mask-image: radial-gradient(closest-side, #000, transparent); }
 
   .tag { display: inline-block; rotate: -5deg; padding: 0.3em 0.7em 0.34em; border-radius: 0.3em; background: var(--color-white); color: var(--color-red); font-weight: 700; line-height: 1.1; box-shadow: 0 8px 22px -8px rgb(70 8 0 / 0.6); }

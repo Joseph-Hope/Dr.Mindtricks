@@ -187,18 +187,18 @@ function Featured() {
   );
 }
 
-function MindGuideIntro() {
+function SelftrickIntro() {
   return (
     <section className="overflow-hidden bg-crimson">
       <div className="wrap section grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 className="title">Meet MindGuide, a clearer way to plan what comes next</h2>
+          <h2 className="title">Meet Selftrick, a clearer way to plan what comes next</h2>
           <p className="lead mt-6 max-w-[46ch] text-blush">
-            My self-development app is in the making. It helps you understand where you are, look at your options and turn one goal into steps you can take.
+            My personal development platform is being designed now. It will help you understand where you are, look at your options and turn one goal into steps you can take.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link to="/mindguide" className="btn btn-main">Explore MindGuide <ArrowRight size={18} /></Link>
-            <Link to="/mindguide#try" className="link">Try the goal tool</Link>
+            <Link to="/selftrick" className="btn btn-main">Explore Selftrick <ArrowRight size={18} /></Link>
+            <Link to="/selftrick#try" className="link">Try the goal tool</Link>
           </div>
         </div>
         <PathArt className="w-full lg:w-[112%]" />
@@ -229,7 +229,7 @@ export default function Home() {
       <Pillars />
       <Intro />
       <Featured />
-      <MindGuideIntro />
+      <SelftrickIntro />
       <Writing />
     </>
   );

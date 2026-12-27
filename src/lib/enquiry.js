@@ -3,9 +3,11 @@
 export const enquiryTypes = [
   { id: "website", label: "Website development", kind: "project" },
   { id: "marketing", label: "Digital marketing", kind: "project" },
+  { id: "poster", label: "Poster or advert", kind: "poster" },
   { id: "branding", label: "Branding and creative work", kind: "project" },
   { id: "automation", label: "AI automation", kind: "project" },
-  { id: "collaboration", label: "Business collaboration", kind: "business" },
+  { id: "consultancy", label: "Business consultancy", kind: "consultancy" },
+  { id: "collaboration", label: "Partnership", kind: "business" },
   { id: "consultation", label: "Book a consultation", kind: "consultation" },
   { id: "other", label: "Something else", kind: "general" },
 ];
@@ -14,6 +16,7 @@ const labels = {
   name: "Name",
   organisation: "Business",
   website: "Website",
+  size: "Poster size",
   timeline: "Timeline",
   availability: "Good times to talk",
 };

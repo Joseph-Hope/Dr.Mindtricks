@@ -10,6 +10,19 @@ const steps = [
   { title: "Adjust", text: "Check in, see your progress and change the plan when life changes." },
 ];
 
+const settings = [
+  { title: "Less on the screen", text: "A low-distraction mode, adjustable text density and reduced motion." },
+  { title: "Clear next steps", text: "Short instructions, visual task breakdowns and navigation that stays put." },
+  { title: "Flexible time", text: "Reminders and schedules that bend, with optional timers for focus." },
+  { title: "Your way of talking", text: "Choose how Selftrick speaks to you, and how you record progress." },
+];
+
+const promises = [
+  "It never assumes that everyone with ADHD or autism needs the same thing.",
+  "It does not diagnose, and it does not replace therapy or healthcare.",
+  "You will decide what it stores about you, and you can remove it.",
+];
+
 const features = [
   { title: "Goal planning", text: "Turn a wish into something with a first step and a review date." },
   { title: "Self-reflection", text: "Guided questions that build a clearer picture of you over time." },
@@ -19,20 +32,20 @@ const features = [
 ];
 
 /**
- * Self-contained on purpose: everything MindGuide lives in this folder,
+ * Self-contained on purpose: everything Selftrick lives in this folder,
  * so it can move to its own app later.
  */
-export default function MindGuide() {
+export default function Selftrick() {
   return (
     <>
       <section className="overflow-hidden bg-crimson">
         <div className="wrap grid items-center gap-12 py-14 lg:min-h-[40rem] lg:grid-cols-[1.15fr_1fr] lg:py-20">
           <div>
-            <p className="tag text-xl">MindGuide</p>
+            <p className="tag text-xl">Selftrick</p>
             <h1 className="display mt-6">Understand yourself, then plan the way</h1>
-            <p className="lead mt-7 max-w-[46ch] text-blush">A self-development and decision-support app in the making. It helps you clarify a goal, weigh the options and take the next step.</p>
-            {siteConfig.mindguideAppUrl ? (
-              <a href={siteConfig.mindguideAppUrl} className="btn btn-main mt-9">Explore MindGuide <ArrowRight size={18} /></a>
+            <p className="lead mt-7 max-w-[46ch] text-blush">A personal development and planning platform, being designed now. It will help you clarify a goal, weigh the options and take the next step.</p>
+            {siteConfig.selftrickAppUrl ? (
+              <a href={siteConfig.selftrickAppUrl} className="btn btn-main mt-9">Explore Selftrick <ArrowRight size={18} /></a>
             ) : (
               <a href="#try" className="btn btn-main mt-9">Try the goal tool <ArrowRight size={18} /></a>
             )}
@@ -44,7 +57,7 @@ export default function MindGuide() {
       <section className="section wrap">
         <div>
           <p className="max-w-[26ch] text-[clamp(1.9rem,4.2vw,3.7rem)] font-medium leading-[1.1] tracking-[-0.028em]">
-            Most advice tells you what worked for someone else. MindGuide begins by asking about you.
+            Most advice tells you what worked for someone else. Selftrick begins by asking about you.
           </p>
         </div>
       </section>
@@ -64,6 +77,29 @@ export default function MindGuide() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="on-paper section">
+        <div className="wrap grid gap-x-20 gap-y-12 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="title max-w-[14ch]">It should adjust to you</h2>
+            <p className="lead mt-6 max-w-[50ch] text-clay">People think, learn and organise their lives differently. Selftrick is being designed with ADHD and autism in mind, and every setting is a choice.</p>
+            <dl className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2">
+              {settings.map((s) => (
+                <div key={s.title}>
+                  <dt className="heading">{s.title}</dt>
+                  <dd className="mt-2 text-clay">{s.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="rounded-3xl bg-red p-7 text-white sm:p-9 lg:self-end">
+            <h3 className="heading">What it will hold to</h3>
+            <ul className="mt-5">
+              {promises.map((p) => <li key={p} className="border-t border-white/30 py-4">{p}</li>)}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section className="bg-crimson">

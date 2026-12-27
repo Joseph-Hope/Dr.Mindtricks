@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** MindGuide's own mark: many routes from one point, one of them chosen. */
+/** Selftrick's own mark: many routes from one point, one of them chosen. */
 const routes = [
   "M20 300C180 300 200 60 380 50S600 20 780 30",
   "M20 300C180 300 220 130 400 130S620 90 780 110",
