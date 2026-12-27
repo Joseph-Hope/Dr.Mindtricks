@@ -20,7 +20,7 @@ export function Clocks({ className = "" }) {
   }, []);
 
   return (
-    <div className={`relative grid grid-cols-2 gap-[9%] ${className}`}>
+    <div className={`relative grid w-full grid-cols-2 gap-[9%] ${className}`}>
       <svg viewBox="0 0 100 20" className="absolute left-1/2 top-[36%] w-[12%] -translate-x-1/2 overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M0 18Q50-22 100 18" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -35,7 +35,7 @@ export function Clocks({ className = "" }) {
               </span>
             )}
             <div>
-              <p className="text-[27cqw] font-[560] leading-none tracking-[-0.04em] tabular-nums">{times?.[i] ?? "--:--"}</p>
+              <p className="text-[27cqw] font-medium leading-none tracking-[-0.04em] tabular-nums">{times?.[i] ?? "--:--"}</p>
               <p className="mt-[3cqw] text-[max(0.8rem,7cqw)] leading-tight">{city.name}<span className="block text-mist">{city.country}</span></p>
             </div>
           </div>

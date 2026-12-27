@@ -76,13 +76,13 @@ export default function Contact() {
   return (
     <section className="wrap grid gap-x-20 gap-y-16 pb-20 pt-12 lg:grid-cols-[1.25fr_1fr] lg:pb-28 lg:pt-20">
       <div>
-        <h1 className="display">Tell me what you&rsquo;re working on.</h1>
+        <h1 className="display">Tell me what you&rsquo;re working on</h1>
         <p className="lead mt-6 max-w-[48ch] text-mist">Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</p>
 
         <form ref={form} onSubmit={submit} className="mt-12 scroll-mt-28 space-y-8">
           <fieldset>
             <legend className="label">What is it about?</legend>
-            <div className="mt-3 flex flex-wrap gap-2.5">
+            <div className="mt-3 flex flex-wrap gap-2">
               {enquiryTypes.map((t) => (
                 <button key={t.id} type="button" className="chip" aria-pressed={type === t.id} onClick={() => setType(t.id)}>{t.label}</button>
               ))}
@@ -131,7 +131,7 @@ export default function Contact() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" className="btn btn-gold"><WhatsAppIcon size={20} /> Continue in WhatsApp</button>
+            <button type="submit" className="btn btn-gold"><WhatsAppIcon size={18} /> Continue in WhatsApp</button>
             {siteConfig.email && <button type="button" onClick={sendEmail} className="btn btn-line">Send by email</button>}
           </div>
           <div role="status">

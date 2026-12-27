@@ -1,5 +1,4 @@
 import { LensPortrait } from "../components/LensPortrait";
-import { Reveal } from "../components/Reveal";
 
 const journey = [
   {
@@ -37,7 +36,7 @@ export default function About() {
     <>
       <section className="wrap grid items-end gap-10 pt-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pt-16">
         <div className="pb-4 lg:pb-24">
-          <h1 className="display">I like problems that need more than one skill.</h1>
+          <h1 className="display">I like problems that need more than one skill</h1>
           <p className="lead mt-8 max-w-[52ch] text-mist">
             I&rsquo;m a software engineer and creative designer. I build web-based products, design how they look and feel, and work out how people will find them. I enjoy taking an idea that is still fuzzy and turning it into something you can use.
           </p>
@@ -47,13 +46,13 @@ export default function About() {
 
       <section className="on-paper section">
         <div className="wrap">
-          <Reveal><h2 className="title max-w-[18ch]">How the pieces came together</h2></Reveal>
+          <h2 className="title max-w-[18ch]">How the pieces came together</h2>
           <div className="mt-12 grid gap-x-16 gap-y-12 md:mt-16 md:grid-cols-2">
             {journey.map((step) => (
-              <Reveal key={step.title} className="border-t-2 border-navy pt-5">
+              <div key={step.title} className="border-t-2 border-navy pt-5">
                 <h3 className="heading">{step.title}</h3>
                 <p className="mt-3 max-w-[52ch] text-slate">{step.text}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -63,25 +62,25 @@ export default function About() {
         <h2 className="sr-only">My philosophy</h2>
         <div className="space-y-16 md:space-y-24">
           {philosophy.map((p) => (
-            <Reveal key={p.id} className="grid items-end gap-x-14 gap-y-4 md:grid-cols-[1.25fr_1fr]">
-              <h3 className={`text-[clamp(4.2rem,12vw,11rem)] font-[680] leading-[0.8] tracking-[-0.045em] w-${p.id}`}>{p.word}</h3>
+            <div key={p.id} className="grid items-end gap-x-14 gap-y-4 md:grid-cols-[1.25fr_1fr]">
+              <h3 className={`text-[clamp(4.2rem,12vw,11rem)] font-semibold leading-[0.8] tracking-[-0.045em] w-${p.id}`}>{p.word}</h3>
               <p className="lead max-w-[44ch] text-mist">{p.text}</p>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
 
       <section className="on-paper section">
         <div className="wrap">
-          <Reveal><h2 className="title">What I work with</h2></Reveal>
+          <h2 className="title">What I work with</h2>
           <div className="mt-12 grid gap-12 md:grid-cols-3">
             {skills.map((group) => (
-              <Reveal key={group.title}>
+              <div key={group.title}>
                 <h3 className="heading">{group.title}</h3>
                 <ul className="mt-4">
                   {group.items.map((item) => <li key={item} className="border-t border-paper-line py-2.5">{item}</li>)}
                 </ul>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -89,18 +88,18 @@ export default function About() {
 
       <section className="bg-deep">
         <div className="wrap section grid gap-x-20 gap-y-14 lg:grid-cols-2">
-          <Reveal>
+          <div>
             <h2 className="title">Kenya, South Korea and the space between</h2>
             <p className="lead mt-6 max-w-[48ch] text-paper">
               I look at business and technology from two places at once. Kenya and South Korea have different habits, tools and expectations, and comparing them shows which ideas travel and which ones need rethinking. That view is useful to any brand that wants to reach beyond its home market.
             </p>
-          </Reveal>
-          <Reveal>
+          </div>
+          <div>
             <h2 className="title">Where this is going</h2>
             <p className="lead mt-6 max-w-[48ch] text-paper">
               I want Creative Labs to grow into a home for useful digital products, starting with MindGuide, alongside work with businesses that want to grow through technology and good design. When I&rsquo;m away from the screen, you&rsquo;ll find me at the piano.
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

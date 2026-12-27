@@ -6,6 +6,7 @@ The website for Dr. Mindtricks Creative Labs. Built with React, Vite, Tailwind C
 npm install
 npm run dev      # work on the site
 npm run build    # create the finished site in /dist
+npm test         # check the forms, the goal tool and article files
 ```
 
 ## Change things
@@ -39,7 +40,9 @@ youtube: VIDEO_ID
 Write the article here in Markdown.
 ```
 
-`featured` and `youtube` are optional. Categories are listed in `src/content/insights.js`.
+`featured` and `youtube` are optional. The filter is built from the categories in use, so spell them the same way each time:
+
+Business and entrepreneurship, Marketing strategies, Artificial intelligence, Technology and software, Business breakdowns, Book insights, Personal development, Kenya–South Korea.
 
 ## How it is organised
 

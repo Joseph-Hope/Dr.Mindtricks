@@ -9,7 +9,7 @@ function Fact({ title, items }) {
   return (
     <div className="border-t border-paper-line py-5">
       <h2 className="font-semibold">{title}</h2>
-      <ul className="mt-1.5 text-slate">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+      <ul className="mt-2 text-slate">{items.map((i) => <li key={i}>{i}</li>)}</ul>
     </div>
   );
 }

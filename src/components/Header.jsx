@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { LensMark } from "./Icons";
 
@@ -38,7 +38,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-navy">
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6">
-        <Link to="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[1.12rem] font-[640] tracking-[-0.01em] [font-stretch:110%]">
+        <Link to="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap text-[1.12rem] font-semibold tracking-[-0.01em] [font-stretch:110%]">
           <LensMark className="h-[1.1rem]" />
           Dr. Mindtricks
         </Link>
@@ -60,13 +60,13 @@ export function Header() {
         </nav>
 
         <button type="button" className="-mr-2 grid h-12 w-12 place-items-center nav:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
-          {open ? <X size={26} /> : <Menu size={26} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       <AnimatePresence>
         {open && (
-          <motion.nav
+          <m.nav
             id="mobile-menu"
             aria-label="Main"
             initial={{ opacity: 0 }}
@@ -79,7 +79,7 @@ export function Header() {
               <ul>
                 {navItems.map((item) => (
                   <li key={item.to} className="border-b border-line">
-                    <NavLink to={item.to} end={item.to === "/"} onClick={() => setOpen(false)} className="block py-3 text-[1.7rem] font-[580] tracking-[-0.02em] [font-stretch:110%] aria-[current=page]:text-cyan">
+                    <NavLink to={item.to} end={item.to === "/"} onClick={() => setOpen(false)} className="block py-3 text-[1.7rem] font-medium tracking-[-0.02em] [font-stretch:110%] aria-[current=page]:text-cyan">
                       {item.label}
                     </NavLink>
                   </li>
@@ -87,7 +87,7 @@ export function Header() {
               </ul>
               <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-gold w-full">Let&rsquo;s work together</Link>
             </div>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

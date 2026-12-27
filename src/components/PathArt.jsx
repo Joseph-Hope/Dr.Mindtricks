@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 /** MindGuide's own mark: many routes from one point, one of them chosen. */
 const routes = [
   "M20 300C180 300 200 60 380 50S600 20 780 30",
@@ -8,8 +10,22 @@ const routes = [
 ];
 
 export function PathArt({ className = "" }) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+
+  // The routes draw themselves the first time they scroll into view.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setSeen(true);
+      observer.disconnect();
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <svg viewBox="0 0 800 600" className={className} fill="none" aria-hidden="true">
+    <svg ref={ref} viewBox="0 0 800 600" className={`${seen ? "is-in" : ""} ${className}`} fill="none" aria-hidden="true">
       {routes.map((d) => (
         <g key={d}>
           <path d={d} pathLength="1" className="draw-in" stroke="var(--color-cyan)" strokeOpacity="0.55" strokeWidth="2" />
