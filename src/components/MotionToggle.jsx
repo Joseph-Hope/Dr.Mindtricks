@@ -13,6 +13,7 @@ export function MotionToggle() {
     const next = !paused;
     document.documentElement.classList.toggle("still", next);
     setPaused(next);
+    window.dispatchEvent(new Event("motionchange"));
     try {
       localStorage.setItem("motion", next ? "paused" : "playing");
     } catch {
