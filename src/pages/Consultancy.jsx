@@ -57,7 +57,9 @@ export default function Consultancy() {
                 <ul className="mt-7 grow">
                   {p.includes.map((i) => <li key={i} className="border-t border-white/25 py-2.5">{i}</li>)}
                 </ul>
-                <p className="mt-6 font-semibold">{p.price || "Priced after we talk"}</p>
+                <p className={`mt-6 font-semibold ${p.price ? "text-[1.75rem] leading-tight" : ""}`}>{p.price || "Priced after we talk"}</p>
+                {p.terms && <p className="mt-2 text-blush">{p.terms}</p>}
+                {p.promise && <p className="mt-4 border-l-2 border-white/60 pl-4">{p.promise}</p>}
                 <Link to={`/contact?type=consultancy&service=${encodeURIComponent(p.name)}`} className="btn btn-line mt-5">Ask about this<span className="sr-only">: {p.name}</span></Link>
               </article>
             ))}
