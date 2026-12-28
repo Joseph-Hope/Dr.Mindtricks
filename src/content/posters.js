@@ -24,6 +24,7 @@ export const steps = [
 // Finished posters, in the order shown. Each needs two files in /public/images/posters:
 // <file>.webp at full size and <file>-560.webp, 560 pixels wide.
 // motion: true plays a silent loop from /public/video/posters/<file>.mp4 while the poster is on screen.
+// Home and Projects each show four of them, chosen in homePosters and projectPosters below.
 // hero: true also shows it at the top of the page (three work best).
 export const posters = [
   { file: "create", title: "Create", alt: "The word Create in giant red letters behind Dr. Mindtricks in an orange jacket", width: 1080, height: 1350, motion: true, hero: true },
@@ -39,3 +40,6 @@ export const posters = [
   { file: "meet-the-maker", title: "Meet the maker", alt: "Dr. Mindtricks leaning on a chair in front of five tall photo strips, labelled designer, marketer and developer", width: 1080, height: 1350, motion: true },
   { file: "now-booking", title: "Now booking", alt: "Story-sized poster with the words Now booking, spotlights and portraits in metal frames", width: 1080, height: 1920, motion: true },
 ];
+
+export const homePosters = ["create", "the-time-is-now", "great-minds", "you-stopped-scrolling"];
+export const projectPosters = ["every-customer-is-watching", "your-website-stays-open", "likes-dont-pay-rent", "meet-the-maker"];

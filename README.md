@@ -17,7 +17,7 @@ npm test         # check the forms, the goal tool and article files
 | Projects | `src/content/projects.js` |
 | Services | `src/content/services.js` |
 | Consultancy areas, packages and prices | `src/content/consultancy.js` |
-| Poster sizes, process and gallery | `src/content/posters.js` |
+| Poster sizes, process, gallery and the ones shown on Home and Projects | `src/content/posters.js` |
 | Products | `src/content/products.js` |
 | Stages, such as Concept or Live | `src/content/status.js` |
 | Articles | `src/content/insights/` |
