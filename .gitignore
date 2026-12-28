@@ -7,3 +7,9 @@ dist/
 .DS_Store
 .ssr/
 __pycache__/
+
+# Created by the Claude SEO skill's setup
+.claude/skills/seo/.venv*/
+.claude/skills/seo/.setup.lock
+.claude/skills/seo/*runtime-state*
+.claude/skills/seo/ms-playwright/
