@@ -53,6 +53,7 @@ Business and entrepreneurship, Marketing strategies, Artificial intelligence, Te
 - `src/pages` has one file per page, and `src/components` has the shared parts.
 - `src/selftrick` holds the Selftrick page and its goal tool. The app itself is a separate website.
 - `src/lib/enquiry.js` prepares every enquiry. Connect a form service or API here.
+- `src/lib/discovery.js` describes the site to search engines and AI tools: structured data on every page, `/llms.txt` and the article feed at `/feed.xml`. It reads the content files, so it updates by itself.
 - `scripts/prerender.mjs` writes a finished HTML file for every page during the build, for search engines and link previews.
 
 ## Publishing
@@ -63,5 +64,5 @@ The Vercel project should be connected to this repository (Settings, then Git). 
 
 | Build variable | Use |
 | --- | --- |
-| `SITE_URL` | Your domain, for example `https://example.com`. Adds canonical links, share images and a sitemap. Vercel fills this in by itself. |
+| `SITE_URL` | Your domain, for example `https://example.com`. Adds canonical links, share images, structured data, a sitemap, `llms.txt` and the article feed. Vercel fills this in by itself. |
 | `BASE_PATH` | Only for hosting in a sub-folder, for example `/Dr.Mindtricks/` on GitHub Pages. |
