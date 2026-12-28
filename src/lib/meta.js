@@ -34,8 +34,8 @@ const pages = {
     description: "Websites, products and creative work by Dr. Mindtricks.",
   },
   "/selftrick": {
-    title: "Selftrick | Understand yourself, then plan the way",
-    description: "Selftrick is a personal development and planning platform being designed for people who think in different ways. Try the goal breakdown tool.",
+    title: "Selftrick | Get a little better every day",
+    description: "Selftrick is a personal development app with nine-week journeys and short daily lessons. Open it on your phone, no account needed.",
   },
   "/insights": {
     title: `Insights | ${studio}`,

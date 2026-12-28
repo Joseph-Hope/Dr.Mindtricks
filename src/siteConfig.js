@@ -20,8 +20,8 @@ export const siteConfig = {
   // opens the contact form with the consultation option chosen.
   bookingUrl: "",
 
-  // Address of the Selftrick app once it is live.
-  selftrickAppUrl: "",
+  // Address of the Selftrick app.
+  selftrickAppUrl: "https://selftrick.vercel.app",
 };
 
 export const whatsappLink = (message = siteConfig.whatsappMessage) =>

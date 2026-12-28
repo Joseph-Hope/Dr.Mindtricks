@@ -5,6 +5,7 @@ import { LensMark } from "../components/Icons";
 import { LensPortrait } from "../components/LensPortrait";
 import { motionPaused } from "../components/MotionToggle";
 import { Skyline } from "../components/Skyline";
+import { siteConfig } from "../siteConfig";
 import { asset } from "../lib/asset";
 import { PathArt } from "../components/PathArt";
 import { ProjectMedia } from "../components/ProjectMedia";
@@ -208,13 +209,13 @@ function SelftrickIntro() {
     <section className="overflow-hidden bg-deep">
       <div className="wrap section grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 className="title">Meet Selftrick, a clearer way to plan what comes next</h2>
+          <h2 className="title">Meet Selftrick, one small step at a time</h2>
           <p className="lead mt-6 max-w-[46ch] text-blush">
-            My personal development platform is being designed now. It will help you understand where you are, look at your options and turn one goal into steps you can take.
+            My personal development app is live. Pick what feels hardest right now, get a nine-week journey for it and do a few short lessons a day.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link to="/selftrick" className="btn btn-main">Explore Selftrick <ArrowRight size={18} /></Link>
-            <Link to="/selftrick#try" className="link">Try the goal tool</Link>
+            <a href={siteConfig.selftrickAppUrl} target="_blank" rel="noopener noreferrer" className="btn btn-main">Open the app <ArrowRight size={18} /></a>
+            <Link to="/selftrick" className="link">About Selftrick</Link>
           </div>
         </div>
         <PathArt className="w-full lg:w-[112%]" />

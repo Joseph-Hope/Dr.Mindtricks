@@ -31,15 +31,15 @@ export const projects = [
   {
     slug: "selftrick",
     title: "Selftrick",
-    line: "A personal development platform that turns a vague goal into a first step.",
-    categories: ["design", "ai"],
+    line: "A personal development app that turns a hard problem into one small step a day.",
+    categories: ["web", "design", "ai"],
     kind: "product",
-    status: "development",
+    status: "live",
     cover: "/images/selftrick-cover.webp",
     coverAlt: "Branching lines spread out from one point, with a single path picked out in orange",
     featured: true,
     description:
-      "Selftrick is a platform for self-reflection, goal setting and practical planning. It is being designed to help people understand their preferences, explore different approaches and turn intentions into action.",
+      "Selftrick is a personal development app that runs in the browser. You pick what feels hardest right now, get a nine-week journey for it and do a few short lessons a day.",
     problem:
       "Advice about personal growth is everywhere, but it rarely starts from the person reading it. Most planning apps also assume that everyone thinks, learns and organises their life in the same way.",
     audience:
@@ -50,20 +50,22 @@ export const projects = [
       "Let each person choose how much structure, detail and motion they want",
       "Keep people in control of their own information",
     ],
-    features: ["Personal profile", "Guided self-discovery", "Goal builder", "AI assistant", "Learning and habit plans", "Progress dashboard"],
-    featuresNote: "Planned for the full product. The goal breakdown tool is the only part you can use today.",
+    features: ["Nine-week journeys", "Short daily lessons", "Video courses", "Flash cards", "ADHD mode", "Do not disturb"],
+    featuresNote: "All of these are in the app today.",
     process: [
       { title: "Name the problem", text: "The idea started as MindGuide: planning help that begins with the person instead of the advice." },
       { title: "Test one small piece", text: "The goal breakdown tool shows the core idea. It asks what gets in the way and how much time there is, then answers with four steps." },
-      { title: "Set the scope", text: "The modules, the free plan and the accessibility principles are written down, so the first version can stay small." },
+      { title: "Set the scope", text: "The modules and the accessibility principles were written down first, so the first version could stay small." },
+      { title: "Build and publish", text: "The app went live with journeys and daily lessons. Courses, flash cards and quieter settings followed." },
     ],
     screens: [
-      { src: "/images/selftrick-tool.webp", alt: "The goal breakdown tool with a finished plan for learning three piano songs", caption: "The working goal breakdown tool", width: 1600, height: 1000 },
+      { src: "/images/selftrick-app.webp", alt: "Three Selftrick screens: a nine-week journey, a two-minute lesson and the list of paths", caption: "The live app: a journey, a daily lesson and the paths", width: 1600, height: 1000 },
+      { src: "/images/selftrick-tool.webp", alt: "The goal breakdown tool with a finished plan for learning three piano songs", caption: "The goal breakdown tool, the first small piece", width: 1600, height: 1000 },
     ],
-    role: ["Product idea and direction", "Requirements", "Design and prototype with AI assistance"],
+    role: ["Product idea and direction", "Requirements", "Design and development with AI assistance"],
     links: [
+      { label: "Open the app", href: "https://selftrick.vercel.app" },
       { label: "Explore Selftrick", to: "/selftrick" },
-      { label: "Try the goal tool", to: "/selftrick#try" },
     ],
   },
   {

@@ -51,7 +51,7 @@ Business and entrepreneurship, Marketing strategies, Artificial intelligence, Te
 ## How it is organised
 
 - `src/pages` has one file per page, and `src/components` has the shared parts.
-- `src/selftrick` holds everything for Selftrick, so it can become its own app later.
+- `src/selftrick` holds the Selftrick page and its goal tool. The app itself is a separate website.
 - `src/lib/enquiry.js` prepares every enquiry. Connect a form service or API here.
 - `scripts/prerender.mjs` writes a finished HTML file for every page during the build, for search engines and link previews.
 

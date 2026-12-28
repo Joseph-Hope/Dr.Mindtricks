@@ -158,9 +158,9 @@ export const pillars = [
       },
       {
         name: "Selftrick",
-        summary: "A planned platform for understanding yourself, setting goals and planning the way there.",
+        summary: "My personal development app: pick what feels hardest, make a plan and take one small step a day.",
         problem: "You know you want something to change, and not where to begin.",
-        receives: ["Guided reflection", "Goals broken into steps", "A plan that can change with you"],
+        receives: ["A nine-week journey", "Short daily lessons", "Settings you control, including ADHD mode"],
         project: "selftrick",
         link: { to: "/selftrick", label: "Explore Selftrick" },
       },
