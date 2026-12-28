@@ -171,6 +171,10 @@
   .light-a { --lamp: var(--lamp-a); }
   .light-b { --lamp: var(--lamp-b); }
 
+  /* The hero waves fade in once they are ready. */
+  .waves { overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.2s ease-out; }
+  .waves.is-on { opacity: 1; }
+
   /* The header floats, so each page starts underneath it. */
   .page { margin-top: -4.75rem; }
   .page > :first-child:not(.hero) { border-top: 5.75rem solid transparent; }

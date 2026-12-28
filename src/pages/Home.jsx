@@ -5,6 +5,7 @@ import { LensMark } from "../components/Icons";
 import { LensPortrait } from "../components/LensPortrait";
 import { motionPaused } from "../components/MotionToggle";
 import { Skyline } from "../components/Skyline";
+import { Waves } from "../components/Waves";
 import { siteConfig } from "../siteConfig";
 import { asset } from "../lib/asset";
 import { PathArt } from "../components/PathArt";
@@ -52,6 +53,7 @@ function Hero() {
         style.setProperty("--y", (e.clientY / window.innerHeight - 0.5).toFixed(3));
       }}
     >
+      <Waves className="absolute inset-0" />
       <span className="drift live light light-a left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-61rem)] lg:h-[60rem] lg:w-[54rem]" style={{ "--far": "-36px" }} />
       <span className="live light light-b bottom-[-14rem] right-[-10rem] h-[34rem] w-[50rem]" />
       <span className="halftone absolute left-[calc(50%-24rem)] top-0 h-[34rem] w-[48rem] lg:left-[calc(50%-56rem)] lg:h-[60rem] lg:w-[54rem]" />
