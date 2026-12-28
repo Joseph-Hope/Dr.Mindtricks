@@ -1,12 +1,15 @@
 // Writes one ready-made HTML file per page, so search engines and link
 // previews see real content and each page has its own title and description.
+// With a site address it also writes the sitemap, robots.txt, llms.txt and the article feed.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { allPaths, getMeta, render } from "../.ssr/entry-server.js";
+import { allPaths, feed, getMeta, lastChanged, llmsText, render, structuredData } from "../.ssr/entry-server.js";
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "";
 const origin = host && (host.startsWith("http") ? host : `https://${host}`).replace(/\/$/, "");
 const base = (process.env.BASE_PATH || "/").replace(/\/$/, "");
+
+const root = origin + base;
 
 const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -27,10 +30,15 @@ for (const page of [...allPaths(), "/404"]) {
   ];
   if (page === "/404") tags.push(`<meta name="robots" content="noindex" />`);
   if (origin && page !== "/404") {
-    const url = origin + base + page;
+    const url = root + page;
     tags.push(`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`);
+    if (meta.type === "article") tags.push(`<meta property="article:published_time" content="${lastChanged(page)}" />`);
+    tags.push(`<link rel="alternate" type="application/rss+xml" title="Insights" href="${root}/feed.xml" />`);
+    // A "<" inside the data could close the script early, so it is written as \u003c.
+    const data = JSON.stringify(structuredData(page, root)).replace(/</g, "\\u003c");
+    tags.push(`<script type="application/ld+json">${data}</script>`);
   }
-  if (origin) tags.push(`<meta property="og:image" content="${origin}${base}/images/share.jpg" />`);
+  if (origin) tags.push(`<meta property="og:image" content="${root}/images/share.jpg" />`);
 
   const html = template
     .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
@@ -44,12 +52,17 @@ for (const page of [...allPaths(), "/404"]) {
 }
 
 if (origin) {
-  const urls = allPaths().map((p) => `  <url><loc>${origin}${base}${p}</loc></url>`);
+  const urls = allPaths().map((p) => {
+    const changed = lastChanged(p);
+    return `  <url><loc>${root}${p}</loc>${changed ? `<lastmod>${changed}</lastmod>` : ""}</url>`;
+  });
   await writeFile(
     "dist/sitemap.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
   );
-  await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}${base}/sitemap.xml\n`);
+  await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${root}/sitemap.xml\n`);
+  await writeFile("dist/llms.txt", llmsText(root));
+  await writeFile("dist/feed.xml", feed(root, escape));
 }
 
 await rm(".ssr", { recursive: true, force: true });

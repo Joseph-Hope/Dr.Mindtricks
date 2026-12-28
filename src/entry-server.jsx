@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import App from "./App";
 
+export { feed, lastChanged, llmsText, structuredData } from "./lib/discovery";
 export { allPaths, getMeta } from "./lib/meta";
 
 export function render(path) {

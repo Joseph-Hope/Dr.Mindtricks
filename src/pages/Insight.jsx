@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { ArticleRow } from "../components/ArticleRow";
+import { siteConfig } from "../siteConfig";
 import { formatDate, getInsight, relatedInsights } from "../content/insights";
 import NotFound from "./NotFound";
 
@@ -14,7 +15,7 @@ export default function Insight() {
         <Link to="/insights" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Insights</Link>
         <h1 className="display mt-6 max-w-[18ch]">{article.title}</h1>
         <p className="lead mt-6 max-w-[52ch] text-blush">{article.summary}</p>
-        <p className="mt-8 text-blush">{article.category}<br />{formatDate(article.date)}, {article.minutes} min read</p>
+        <p className="mt-8 text-blush">By <Link to="/about" className="link" rel="author">{siteConfig.name}</Link><br />{article.category}<br />{formatDate(article.date)}, {article.minutes} min read</p>
       </header>
 
       <div className="on-paper">
