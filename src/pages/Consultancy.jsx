@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Steps } from "../components/Steps";
 import { Skyline } from "../components/Skyline";
+import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
 import { areas, packages, steps } from "../content/consultancy";
 import { siteConfig } from "../siteConfig";
 
@@ -51,16 +52,24 @@ export default function Consultancy() {
           <h2 className="title">Three ways to work together</h2>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {packages.map((p) => (
-              <article key={p.name} className="glass flex flex-col rounded-3xl p-7 sm:p-8">
-                <h3 className="heading">{p.name}</h3>
-                <p className="mt-3 text-blush">{p.fits}</p>
-                <ul className="mt-7 grow">
-                  {p.includes.map((i) => <li key={i} className="border-t border-white/25 py-2.5">{i}</li>)}
-                </ul>
-                <p className={`mt-6 font-semibold ${p.price ? "text-[1.75rem] leading-tight" : ""}`}>{p.price || "Priced after we talk"}</p>
-                {p.terms && <p className="mt-2 text-blush">{p.terms}</p>}
-                {p.promise && <p className="mt-4 border-l-2 border-white/60 pl-4">{p.promise}</p>}
-                <Link to={`/contact?type=consultancy&service=${encodeURIComponent(p.name)}`} className="btn btn-line mt-5">Ask about this<span className="sr-only">: {p.name}</span></Link>
+              <article key={p.name}>
+                <CardContainer containerClassName="h-full items-stretch py-0" className="w-full items-stretch">
+                  <CardBody className="relative flex h-auto w-full flex-col p-7 sm:p-8">
+                    {/* The glass is its own layer: a blurred background on the card itself would flatten the depth. */}
+                    <div className="glass absolute inset-0 rounded-3xl" aria-hidden="true" />
+                    <CardItem as="h3" translateZ={40} className="heading w-full">{p.name}</CardItem>
+                    <CardItem as="p" translateZ={30} className="mt-3 w-full text-blush">{p.fits}</CardItem>
+                    <CardItem as="ul" translateZ={20} className="mt-7 w-full grow">
+                      {p.includes.map((i) => <li key={i} className="border-t border-white/25 py-2.5">{i}</li>)}
+                    </CardItem>
+                    <CardItem as="p" translateZ={50} className={`mt-6 w-full font-semibold ${p.price ? "text-[1.75rem] leading-tight" : ""}`}>{p.price || "Priced after we talk"}</CardItem>
+                    {p.terms && <CardItem as="p" translateZ={30} className="mt-2 w-full text-blush">{p.terms}</CardItem>}
+                    {p.promise && <CardItem as="p" translateZ={30} className="mt-4 w-full border-l-2 border-white/60 pl-4">{p.promise}</CardItem>}
+                    <CardItem translateZ={40} className="mt-5 w-full">
+                      <Link to={`/contact?type=consultancy&service=${encodeURIComponent(p.name)}`} className="btn btn-line w-full">Ask about this<span className="sr-only">: {p.name}</span></Link>
+                    </CardItem>
+                  </CardBody>
+                </CardContainer>
               </article>
             ))}
           </div>
