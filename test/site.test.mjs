@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { parseArticle } from "../scripts/article.mjs";
 import { composeEnquiry, enquiryTypes } from "../src/lib/enquiry.js";
-import { posters } from "../src/content/posters.js";
+import { homePosters, posters, projectPosters } from "../src/content/posters.js";
 import { products } from "../src/content/products.js";
 import { categoryLabel, getProject, projectKinds, projects } from "../src/content/projects.js";
 import { pillars } from "../src/content/services.js";
@@ -46,6 +46,7 @@ test("content only points at things that exist", () => {
     files.push(`/images/posters/${p.file}.webp`, `/images/posters/${p.file}-560.webp`);
     if (p.motion) files.push(`/video/posters/${p.file}.mp4`);
   }
+  for (const name of [...homePosters, ...projectPosters]) assert.ok(posters.some((p) => p.file === name), name);
   for (const file of files) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
   for (const p of projects) {
     assert.ok(statuses[p.status] && projectKinds[p.kind], p.slug);

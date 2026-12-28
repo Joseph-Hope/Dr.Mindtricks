@@ -40,7 +40,7 @@ export function Footer() {
           </div>
           <nav aria-label="Footer">
             <ul className="grid grid-cols-2 gap-x-12 sm:grid-cols-4">
-              {navItems.map((item) => (
+              {[...navItems, { to: "/services/posters", label: "Posters" }].map((item) => (
                 <li key={item.to}><Link to={item.to} className="block py-2 text-blush hover:text-white">{item.label}</Link></li>
               ))}
             </ul>

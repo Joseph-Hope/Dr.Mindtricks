@@ -1,25 +1,10 @@
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { MotionPoster } from "../components/MotionPoster";
+import { PosterImage } from "../components/PosterImage";
 import { Steps } from "../components/Steps";
 import { asset } from "../lib/asset";
 import { kinds, posters, sizes, steps } from "../content/posters";
-
-function Poster({ poster, sizes: widths, className = "", ...rest }) {
-  const path = `images/posters/${poster.file}`;
-  return (
-    <img
-      src={asset(`${path}.webp`)}
-      srcSet={`${asset(`${path}-560.webp`)} 560w, ${asset(`${path}.webp`)} 1080w`}
-      sizes={widths}
-      alt={poster.alt}
-      width={poster.width}
-      height={poster.height}
-      className={`h-auto ${className}`}
-      {...rest}
-    />
-  );
-}
 
 // How the three posters at the top are fanned out.
 const fan = ["-rotate-[9deg] -translate-x-[36%] translate-y-[5%]", "rotate-[9deg] translate-x-[36%] translate-y-[5%]", ""];
@@ -31,7 +16,7 @@ function Fan() {
     <div className="relative mx-auto mt-14 aspect-[1/0.82] w-full max-w-[34rem] lg:mt-0" aria-hidden="true">
       {[left, right, front].map((p, i) => (
         <span key={p.file} className={`absolute inset-y-0 left-1/2 w-[62%] -ml-[31%] ${fan[i]}`}>
-          <Poster poster={{ ...p, alt: "" }} sizes="(min-width: 64rem) 21rem, 60vw" className="portrait-in w-full rounded-lg shadow-[0_24px_60px_-18px_rgb(50_6_0/0.75)]" style={{ animationDelay: `${i * 0.12}s` }} />
+          <PosterImage poster={{ ...p, alt: "" }} sizes="(min-width: 64rem) 21rem, 60vw" className="portrait-in w-full rounded-lg shadow-[0_24px_60px_-18px_rgb(50_6_0/0.75)]" style={{ animationDelay: `${i * 0.12}s` }} />
         </span>
       ))}
     </div>
@@ -66,14 +51,17 @@ export default function Posters() {
           <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
           <h1 className="display worn mt-6 max-w-[11ch] !text-[clamp(4rem,9.4vw,8.6rem)]" style={{ "--worn": `url(${asset("images/worn.png")})` }}>Posters that stop the scroll</h1>
           <p className="lead mt-8 max-w-[48ch] text-blush">Advertising for brands, products and events, designed so the message lands in a second or two.</p>
-          <Link to="/contact?type=poster" className="btn btn-main mt-9">Send a poster brief <ArrowRight size={18} /></Link>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link to="/contact?type=poster" className="btn btn-main">Send a poster brief <ArrowRight size={18} /></Link>
+            {posters.length > 0 && <a href="#gallery" className="btn btn-line">See the posters</a>}
+          </div>
           </div>
           <Fan />
         </div>
       </section>
 
       {posters.length > 0 && (
-        <section className="bg-deep">
+        <section id="gallery" className="-scroll-mt-16 bg-deep">
           <div className="wrap section">
             <h2 className="title">Recent posters</h2>
             <p className="lead mt-5 max-w-[48ch] text-blush">I started with my own studio as the client. These were designed for Creative Labs, with AI assistance.</p>
@@ -82,7 +70,7 @@ export default function Posters() {
                 <li key={p.file} className="rise-card">
                   <a href={asset(`images/posters/${p.file}.webp`)} target="_blank" rel="noopener noreferrer" className="group block">
                     <span className="relative block overflow-hidden rounded-xl transition-transform duration-300 group-hover:-translate-y-1.5">
-                      <Poster poster={p} sizes="(min-width: 64rem) 26rem, 45vw" loading="lazy" className="w-full" />
+                      <PosterImage poster={p} sizes="(min-width: 64rem) 26rem, 45vw" loading="lazy" className="w-full" />
                       {p.motion && <MotionPoster src={`video/posters/${p.file}.mp4`} />}
                     </span>
                     <span className="mt-4 block font-semibold leading-snug group-hover:underline">{p.title}</span>

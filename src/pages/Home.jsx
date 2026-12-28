@@ -8,7 +8,9 @@ import { Skyline } from "../components/Skyline";
 import { asset } from "../lib/asset";
 import { PathArt } from "../components/PathArt";
 import { ProjectMedia } from "../components/ProjectMedia";
+import { PosterRow } from "../components/PosterRow";
 import { ArticleRow } from "../components/ArticleRow";
+import { homePosters, posters } from "../content/posters";
 import { pillars } from "../content/services";
 import { projects } from "../content/projects";
 import { insights } from "../content/insights";
@@ -150,6 +152,20 @@ function Pillars() {
   );
 }
 
+function PosterWall() {
+  return (
+    <section className="bg-deep">
+      <div className="wrap section">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="title">Posters that stop the scroll</h2>
+          <Link to="/services/posters#gallery" className="link">See all {posters.length} posters</Link>
+        </div>
+        <PosterRow files={homePosters} className="mt-12" />
+      </div>
+    </section>
+  );
+}
+
 function Intro() {
   return (
     <section className="section wrap">
@@ -227,6 +243,7 @@ export default function Home() {
       <Hero />
       <Ticker />
       <Pillars />
+      <PosterWall />
       <Intro />
       <Featured />
       <SelftrickIntro />
