@@ -136,6 +136,8 @@
 
   .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; text-decoration-color: var(--color-peach); transition: text-decoration-thickness 0.15s; }
   .link:hover { text-decoration-thickness: 3px; }
+  /* A link standing on its own gets a finger-sized target without taking more room. */
+  .link-tap { display: inline-block; padding-block: 0.625rem; margin-block: -0.625rem; }
   .on-paper .link { text-decoration-color: var(--color-mark); }
 
   .chip { min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 99px; border: 1.5px solid rgb(255 255 255 / 0.5); font-weight: 500; font-size: 0.98rem; line-height: 1.25; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -168,6 +170,10 @@
   .light { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--lamp), transparent); }
   .light-a { --lamp: var(--lamp-a); }
   .light-b { --lamp: var(--lamp-b); }
+
+  /* The hero waves fade in once they are ready. */
+  .waves { overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.2s ease-out; }
+  .waves.is-on { opacity: 1; }
 
   /* The header floats, so each page starts underneath it. */
   .page { margin-top: -4.75rem; }

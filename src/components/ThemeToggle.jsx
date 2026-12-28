@@ -3,36 +3,18 @@ import { Moon, Sun } from "lucide-react";
 
 const root = () => document.documentElement;
 
-// index.html makes the first choice before the page is drawn: the visitor's
-// saved one, or else the setting on their device.
+// index.html makes the first choice before the page is drawn: light, unless
+// the visitor picked dark on an earlier visit.
 function apply(dark) {
   root().classList.toggle("dark", dark);
   document.querySelector('meta[name="theme-color"]').content = dark ? "#08060d" : "#c8240d";
-}
-
-function saved() {
-  try {
-    return localStorage.getItem("theme");
-  } catch {
-    return null;
-  }
 }
 
 /** Switches between the red day look and the black and purple night look. */
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
-  useEffect(() => {
-    setDark(root().classList.contains("dark"));
-    const device = window.matchMedia("(prefers-color-scheme: dark)");
-    const follow = () => {
-      if (saved()) return;
-      apply(device.matches);
-      setDark(device.matches);
-    };
-    device.addEventListener("change", follow);
-    return () => device.removeEventListener("change", follow);
-  }, []);
+  useEffect(() => setDark(root().classList.contains("dark")), []);
 
   const toggle = () => {
     apply(!dark);
