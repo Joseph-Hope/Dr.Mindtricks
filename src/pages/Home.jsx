@@ -75,11 +75,11 @@ function Hero() {
             <span className="word worn poster-b" style={{ animationDelay: "0.36s" }}>software</span>
           </h1>
           <p className="lead mt-6 max-w-[46ch] text-blush">
-            I&rsquo;m Dr. Mindtricks, a software developer and creative professional. I build digital products and help businesses grow, across Kenya, South Korea and beyond.
+            I&rsquo;m Dr. Mindtricks. I build websites, design posters and plan marketing for businesses in Kenya, South Korea and beyond.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn btn-main">Work with me <ArrowRight size={18} /></Link>
-            <Link to="/projects" className="btn btn-line">Explore my work</Link>
+            <Link to="/contact" className="btn btn-main max-[24rem]:px-4">Work with me <ArrowRight size={18} /></Link>
+            <Link to="/projects" className="btn btn-line max-[24rem]:px-4">See my work</Link>
           </div>
 
         </div>
@@ -124,13 +124,21 @@ function Ticker() {
   );
 }
 
+// "Business consultancy, digital marketing strategy and 6 more". Abbreviations
+// such as UI/UX keep their capitals.
+const summarise = (services) => {
+  const shown = services.slice(0, 3).map(({ name }, i) =>
+    i === 0 || /^[A-Z/]{2}/.test(name) ? name : name[0].toLowerCase() + name.slice(1));
+  return `${shown.join(", ")} and ${services.length - shown.length} more`;
+};
+
 function Pillars() {
   return (
     <section className="on-paper section">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="title max-w-[16ch]">Three ways I can help</h2>
-          <Link to="/services" className="link">See all services</Link>
+          <Link to="/services" className="link link-tap">See all services</Link>
         </div>
         <div className="mt-12 md:mt-16">
           {pillars.map((p) => (
@@ -139,7 +147,7 @@ function Pillars() {
                 <span className={`text-[clamp(4rem,10.5vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.045em] widen transition-colors duration-300 group-hover:text-mark w-${p.id}`}>{p.name}</span>
                 <span>
                   <span className="heading block">{p.title}</span>
-                  <span className="mt-2 block text-pretty text-clay">{p.services.slice(0, 4).map((s) => s.name).join(", ")} and more.</span>
+                  <span className="mt-2 block text-pretty text-clay">{summarise(p.services)}</span>
                 </span>
                 <span className="hidden h-14 w-14 place-items-center rounded-full border-2 border-ink transition-colors duration-300 group-hover:bg-red group-hover:border-red group-hover:text-white md:grid">
                   <ArrowRight size={22} />
@@ -159,7 +167,7 @@ function PosterWall() {
       <div className="wrap section">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="title">Posters that stop the scroll</h2>
-          <Link to="/services/posters#gallery" className="link">See all {posters.length} posters</Link>
+          <Link to="/services/posters#gallery" className="link link-tap">See all {posters.length} posters</Link>
         </div>
         <PosterRow files={homePosters} className="mt-12" />
       </div>
@@ -174,7 +182,7 @@ function Intro() {
         <p className="text-[clamp(1.6rem,3.1vw,2.75rem)] font-medium leading-[1.18] tracking-[-0.022em]">
           Many businesses hire one person for the website, another for the design and a third for the marketing, then spend their time translating between them. I do all three, so the idea stays whole from the first conversation to the launch.
         </p>
-        <Link to="/about" className="link mt-9 inline-block">More about me</Link>
+        <Link to="/about" className="link link-tap mt-6">More about me</Link>
       </div>
     </section>
   );
@@ -185,7 +193,7 @@ function Featured() {
     <section className="wrap pb-[clamp(4.5rem,10vw,9rem)]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="title">Selected work</h2>
-        <Link to="/projects" className="link">All projects</Link>
+        <Link to="/projects" className="link link-tap">All projects</Link>
       </div>
       <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12">
         {projects.filter((p) => p.featured).slice(0, 4).map((p, i) => (
@@ -209,13 +217,13 @@ function SelftrickIntro() {
     <section className="overflow-hidden bg-deep">
       <div className="wrap section grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 className="title">Meet Selftrick, one small step at a time</h2>
+          <h2 className="title">Selftrick, one small step a day</h2>
           <p className="lead mt-6 max-w-[46ch] text-blush">
             My personal development app is live. Pick what feels hardest right now, get a nine-week journey for it and do a few short lessons a day.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href={siteConfig.selftrickAppUrl} target="_blank" rel="noopener noreferrer" className="btn btn-main">Open the app <ArrowRight size={18} /></a>
-            <Link to="/selftrick" className="link">About Selftrick</Link>
+            <Link to="/selftrick" className="link link-tap">About Selftrick</Link>
           </div>
         </div>
         <PathArt className="w-full lg:w-[112%]" />
@@ -230,7 +238,7 @@ function Writing() {
       <div className="wrap">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <h2 className="title max-w-[18ch]">Notes on business, technology and thinking well</h2>
-          <Link to="/insights" className="link">All insights</Link>
+          <Link to="/insights" className="link link-tap">All insights</Link>
         </div>
         {insights.slice(0, 3).map((a) => <ArticleRow key={a.slug} article={a} />)}
       </div>
