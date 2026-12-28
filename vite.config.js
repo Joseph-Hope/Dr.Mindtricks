@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -7,6 +8,7 @@ import { parseArticle } from "./scripts/article.mjs";
 // for example "/Dr.Mindtricks/" on GitHub Pages.
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   plugins: [
     react(),
     tailwindcss(),
