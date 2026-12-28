@@ -8,12 +8,12 @@ const all = [
   {
     id: "selftrick",
     name: "Selftrick",
-    line: "Understand yourself, set a goal and plan the way there.",
+    line: "Pick what feels hardest and work on it one small step a day.",
     description:
-      "A personal development and planning platform, designed for people who think, learn and organise their lives in different ways.",
-    points: ["Guided self-reflection", "Goals broken into small steps", "Settings that adapt to how you think, including for ADHD and autism"],
-    price: "A free plan is part of the design",
-    status: "development",
+      "A personal development app with nine-week journeys, short daily lessons, video courses and flash cards. It works in your phone's browser.",
+    points: ["A plan for the moment it gets hard", "A few short lessons a day, with no endless scroll", "ADHD mode, do not disturb and adjustable text, colour and movement"],
+    price: "No account needed to start",
+    status: "live",
     link: { to: "/selftrick", label: "Explore Selftrick" },
     project: "selftrick",
   },

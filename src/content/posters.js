@@ -34,7 +34,7 @@ export const posters = [
   { file: "mindtricks-cover", title: "Mindtricks cover", alt: "Magazine-style cover titled Mindtricks, with Dr. Mindtricks looking at the reader", width: 1080, height: 1350, motion: true },
   { file: "every-customer-is-watching", title: "Every customer is watching", alt: "Torn red paper opening on a pair of eyes drawn in fine lines, like a banknote", width: 1080, height: 1350, motion: true },
   { file: "likes-dont-pay-rent", title: "Likes don't pay rent", alt: "Dr. Mindtricks leaning over the words Likes don't pay rent, beside a crossed-out heart", width: 1080, height: 1350, motion: true },
-  { file: "selftrick-coming-soon", title: "Selftrick: start small", alt: "Selftrick poster with the words Big goal? Start small, and an early design of the app on a phone", width: 1080, height: 1350, motion: true },
+  { file: "selftrick-live-now", title: "Selftrick: start small", alt: "Selftrick poster with the words Big goal? Start small, the Selftrick app on a phone and a Live now badge", width: 1080, height: 1350, motion: true },
   { file: "your-website-stays-open", title: "Your website stays open", alt: "The words You close at six, your website doesn't, over city lights at night", width: 1080, height: 1350, motion: true },
   { file: "think-create-grow", title: "Think. Create. Grow.", alt: "The words Think, Create, Grow, each wider than the last, above Dr. Mindtricks in round glasses", width: 1080, height: 1350, motion: true },
   { file: "meet-the-maker", title: "Meet the maker", alt: "Dr. Mindtricks leaning on a chair in front of five tall photo strips, labelled designer, marketer and developer", width: 1080, height: 1350, motion: true },
