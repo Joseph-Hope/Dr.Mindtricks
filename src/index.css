@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Skill files for Claude are not part of the site, so keep their class names out of the CSS. */
+@source not "../.claude";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
