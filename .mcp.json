@@ -3,6 +3,10 @@
     "geo-optimizer": {
       "command": "uvx",
       "args": ["--from", "geo-optimizer-skill[mcp]==4.34.1", "geo-mcp"]
+    },
+    "openseo": {
+      "type": "http",
+      "url": "https://app.openseo.so/mcp"
     }
   }
 }
