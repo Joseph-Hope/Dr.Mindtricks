@@ -2,12 +2,15 @@ import { projects, getProject } from "../content/projects";
 import { insights, getInsight } from "../content/insights";
 
 const studio = "Dr. Mindtricks Creative Labs";
+const maker = "Dr. Mindtricks";
 
+// title and description are what Google shows. name is the short label used in
+// breadcrumbs and llms.txt, for pages whose title is written as a longer phrase.
 const pages = {
   "/": {
-    title: `${studio} | Marketing, design and software`,
+    title: `Marketing, websites and AI for business | ${maker}`,
     description:
-      "Dr. Mindtricks combines marketing, design, software and AI to build digital solutions and help businesses grow. Kenya, South Korea and worldwide.",
+      "One person for your marketing, design, website and AI automation. Working with businesses in Kenya, South Korea and worldwide. Tell me what you need.",
   },
   "/about": {
     title: `About | ${studio}`,
@@ -18,12 +21,14 @@ const pages = {
     description: "Consultancy, marketing, website development, UI/UX, poster design, video, automation and strategy. See what each service solves and what you receive.",
   },
   "/services/consultancy": {
-    title: `Business consultancy | ${studio}`,
-    description: "Business, marketing and technology consultancy for growing businesses in Kenya, South Korea and beyond. See the areas, packages and process.",
+    name: "Business consultancy",
+    title: `Business consultancy in Kenya, from US$60 | ${maker}`,
+    description: "Start with a 90-minute session and get a one-page action plan within 3 working days, for US$60. For businesses in Kenya, South Korea and beyond.",
   },
   "/services/posters": {
-    title: `Poster and advertising design | ${studio}`,
-    description: "Advertising posters, product adverts, flyers and social media designs. See the sizes, the process and how to send a brief.",
+    name: "Poster and advertising design",
+    title: `Poster, flyer and social media ad design | ${maker}`,
+    description: "Advertising posters, event posters, flyers and social media adverts. See finished work, the sizes and how it works, then send me your brief.",
   },
   "/products": {
     title: `Products | ${studio}`,
@@ -34,8 +39,9 @@ const pages = {
     description: "Websites, products and creative work by Dr. Mindtricks.",
   },
   "/selftrick": {
-    title: "Selftrick | Get a little better every day",
-    description: "Selftrick is a personal development app with nine-week journeys and short daily lessons. Open it on your phone, no account needed.",
+    name: "Selftrick",
+    title: "Selftrick: personal development app with an ADHD mode",
+    description: "Pick what feels hardest and work on it with short daily lessons over nine weeks. Open Selftrick on your phone, with no account needed to start.",
   },
   "/insights": {
     title: `Insights | ${studio}`,
@@ -60,6 +66,12 @@ export function getMeta(pathname) {
   const project = section === "projects" && getProject(slug);
   if (project) return { title: `${project.title} | ${studio}`, description: project.line };
   const article = section === "insights" && getInsight(slug);
-  if (article) return { title: `${article.title} | ${studio}`, description: article.summary, type: "article" };
+  if (article)
+    return {
+      name: article.title,
+      title: article.searchTitle || `${article.title} | ${studio}`,
+      description: article.searchDescription || article.summary,
+      type: "article",
+    };
   return { title: `Page not found | ${studio}`, description: "This page does not exist." };
 }

@@ -8,6 +8,7 @@ export const areas = [
 
 // price: leave "" to show "Priced after we talk", or write one, such as "US$50".
 // terms: how it is paid. promise: what the client can hold you to. Leave either "" to hide it.
+// The Starter Consultation price is also in the page title and description in src/lib/meta.js.
 export const packages = [
   {
     name: "Starter Consultation",
