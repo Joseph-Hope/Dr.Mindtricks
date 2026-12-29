@@ -14,7 +14,7 @@ export default function Consultancy() {
         <Skyline className="absolute inset-x-0 bottom-0 h-[70%] w-full text-crimson/45" />
         <div className="wrap relative pb-24 pt-10 lg:pb-36 lg:pt-14">
           <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
-          <h1 className="display mt-6 max-w-[13ch]">Find what is holding the business back</h1>
+          <h1 className="display mt-6 max-w-[15ch] lg:max-w-[22ch]">Business consultancy that finds what is holding you back</h1>
           <p className="lead mt-8 max-w-[50ch] text-blush">Business and digital growth consultancy for startups, small businesses and companies entering a new market.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/contact?type=consultancy" className="btn btn-main">Send an enquiry <ArrowRight size={18} /></Link>

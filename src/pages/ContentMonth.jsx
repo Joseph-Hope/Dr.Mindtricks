@@ -16,7 +16,7 @@ export default function ContentMonth() {
         <div className="wrap relative grid items-center gap-x-16 gap-y-14 pb-20 pt-10 lg:grid-cols-[1.4fr_1fr] lg:pb-28 lg:pt-14">
           <div>
             <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
-            <h1 className="display mt-6 max-w-[12ch]">You have the ideas. I make the videos.</h1>
+            <h1 className="display mt-6 max-w-[12ch]">{contentMonth.name}: your ideas, made into videos</h1>
             <p className="lead mt-8 max-w-[46ch] text-blush">A month of short videos and posts for coaches, trainers and experts, made from your ideas without a filming day.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to={enquiry} className="btn btn-main">Ask about a month <ArrowRight size={18} /></Link>

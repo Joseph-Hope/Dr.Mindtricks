@@ -14,6 +14,8 @@ import { PosterRow } from "../components/PosterRow";
 import { ArticleRow } from "../components/ArticleRow";
 import { homePosters, posters } from "../content/posters";
 import { pillars } from "../content/services";
+import { packages } from "../content/consultancy";
+import { contentMonth } from "../content/contentMonth";
 import { projects } from "../content/projects";
 import { insights } from "../content/insights";
 
@@ -134,6 +136,38 @@ const summarise = (services) => {
   return `${shown.join(", ")} and ${services.length - shown.length} more`;
 };
 
+const offers = [
+  {
+    to: "/services/consultancy",
+    name: "Business consultancy",
+    text: "Bring one question. Leave with a clear next step, and get a one-page action plan within 3 working days.",
+    price: `${packages[0].price} for a 90-minute session`,
+  },
+  {
+    to: "/services/content-month",
+    name: contentMonth.name,
+    text: "Short videos and designed posts for coaches, trainers and experts, made from your ideas without a filming day.",
+    price: `${contentMonth.price} a month`,
+  },
+];
+
+function Offers() {
+  return (
+    <div className="mt-12 md:mt-16">
+      <h3 className="title !text-[clamp(2rem,3.4vw,3rem)]">Two good places to start</h3>
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        {offers.map((o) => (
+          <Link key={o.to} to={o.to} className="group flex flex-col rounded-3xl border-[1.5px] border-paper-line p-7 transition-colors duration-300 hover:border-mark sm:p-8">
+            <span className="heading decoration-2 underline-offset-[0.2em] group-hover:underline">{o.name}</span>
+            <span className="mt-3 block grow text-pretty text-clay">{o.text}</span>
+            <span className="mt-6 flex items-center justify-between gap-4 font-semibold text-mark">{o.price} <ArrowRight size={20} className="shrink-0" /></span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Pillars() {
   return (
     <section className="on-paper section">
@@ -158,6 +192,7 @@ function Pillars() {
             </div>
           ))}
         </div>
+        <Offers />
       </div>
     </section>
   );
