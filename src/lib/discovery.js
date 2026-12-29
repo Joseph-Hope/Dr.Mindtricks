@@ -3,6 +3,7 @@
 // and siteConfig.js, so it can only say what the pages already say.
 // Used during the build, never sent to visitors.
 import { areas, packages } from "../content/consultancy";
+import { contentMonth } from "../content/contentMonth";
 import { insights, getInsight } from "../content/insights";
 import { products } from "../content/products";
 import { getProject, projects } from "../content/projects";
@@ -116,6 +117,14 @@ export function structuredData(path, root) {
       graph.push(service(p.name, `${p.fits} Includes: ${p.includes.join("; ")}.`, { url, ...(offers && { offers }) }));
     }
   }
+  if (path === "/services/content-month")
+    graph.push(service(contentMonth.name, meta.description, {
+      url,
+      offers: {
+        "@type": "Offer",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: Number(contentMonth.price.replace(/\D/g, "")), priceCurrency: "USD", unitText: "month" },
+      },
+    }));
   if (path === "/services/posters") graph.push(service("Poster and advertising design", meta.description, { url }));
 
   if (path === "/products" || path === "/selftrick")
@@ -174,7 +183,7 @@ ${siteConfig.studio} is the one-person studio of ${siteConfig.name}, a software 
 
 ## Services
 
-${["/services", "/services/consultancy", "/services/posters"].map(main).join("\n")}
+${["/services", "/services/consultancy", "/services/content-month", "/services/posters"].map(main).join("\n")}
 
 ## Consultancy packages
 

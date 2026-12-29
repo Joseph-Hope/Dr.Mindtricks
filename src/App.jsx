@@ -13,6 +13,7 @@ import Project from "./pages/Project";
 import Insights from "./pages/Insights";
 import Insight from "./pages/Insight";
 import Consultancy from "./pages/Consultancy";
+import ContentMonth from "./pages/ContentMonth";
 import Posters from "./pages/Posters";
 import Products from "./pages/Products";
 import Contact from "./pages/Contact";
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/consultancy" element={<Consultancy />} />
+          <Route path="/services/content-month" element={<ContentMonth />} />
           <Route path="/services/posters" element={<Posters />} />
           <Route path="/products" element={<Products />} />
           <Route path="/projects" element={<Projects />} />
