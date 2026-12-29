@@ -25,6 +25,11 @@ const pages = {
     title: `Business consultancy in Kenya, from US$60 | ${maker}`,
     description: "Start with a 90-minute session and get a one-page action plan within 3 working days, for US$60. For businesses in Kenya, South Korea and beyond.",
   },
+  "/services/content-month": {
+    name: "Content Month",
+    title: `Short videos and posts for coaches, US$300 a month | ${maker}`,
+    description: "4 short videos and 8 designed posts a month for coaches, trainers and experts, with captions and scheduling. US$300 a month, with no filming day.",
+  },
   "/services/posters": {
     name: "Poster and advertising design",
     title: `Poster, flyer and social media ad design | ${maker}`,

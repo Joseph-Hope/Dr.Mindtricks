@@ -17,6 +17,13 @@ export const pillars = [
         link: { to: "/services/consultancy", label: "See areas and packages" },
       },
       {
+        name: "Content Month",
+        summary: "A month of short videos and posts for coaches, trainers and experts, made from your ideas.",
+        problem: "People trust you once they hear you, and too few of them hear you.",
+        receives: ["4 short videos", "8 designed posts with captions", "Scheduling on two platforms", "A one-page monthly report"],
+        link: { to: "/services/content-month", label: "See the package and price" },
+      },
+      {
         name: "Digital marketing strategy",
         summary: "A plan that picks the few channels worth your time and says what each one is for.",
         problem: "You are posting, boosting and trying things, but nothing adds up to a direction.",
