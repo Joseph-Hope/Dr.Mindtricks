@@ -4,6 +4,8 @@ summary: Start with the task that is boring, frequent and easy to check. Here is
 category: Artificial intelligence
 date: 2026-12-27
 featured: true
+searchTitle: What to automate first in a small business | Dr. Mindtricks
+searchDescription: List your repeated tasks for one week, score each on three questions, and start with one that is frequent, easy to explain and cheap to get wrong.
 ---
 
 The most tempting thing to automate is usually the wrong place to start. It is the big, impressive process that involves judgement, exceptions and three different people. When it breaks, nobody knows why, and the whole idea of automation gets the blame.

@@ -11,7 +11,9 @@ import { instagramLink, siteConfig } from "../siteConfig";
 import { getMeta } from "./meta";
 
 const latestArticle = insights[0]?.date;
-const pageName = (path) => getMeta(path).title.split(" | ")[0];
+const pageName = (path) => getMeta(path).name ?? getMeta(path).title.split(" | ")[0];
+const aboutStudio =
+  "Dr. Mindtricks combines marketing, design, software and AI to build digital solutions and help businesses grow. Kenya, South Korea and worldwide.";
 
 /** The day a page last changed, where the content records one. */
 export function lastChanged(path) {
@@ -42,7 +44,7 @@ export function structuredData(path, root) {
     name: siteConfig.studio,
     alternateName: siteConfig.name,
     url: `${root}/`,
-    description: getMeta("/").description,
+    description: aboutStudio,
     slogan: "Think. Create. Grow.",
     logo: `${root}/favicon.svg`,
     image: `${root}/images/share.jpg`,
@@ -72,7 +74,7 @@ export function structuredData(path, root) {
     ...id("website"),
     name: siteConfig.studio,
     url: `${root}/`,
-    description: getMeta("/").description,
+    description: aboutStudio,
     inLanguage: "en",
     publisher: id("studio"),
   };
@@ -166,7 +168,7 @@ export function llmsText(root) {
   const main = (path) => line(pageName(path), path, getMeta(path).description);
   return `# ${siteConfig.studio}
 
-> ${getMeta("/").description}
+> ${aboutStudio}
 
 ${siteConfig.studio} is the one-person studio of ${siteConfig.name}, a software engineer and creative designer who builds websites, designs posters and plans marketing.
 

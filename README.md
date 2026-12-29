@@ -44,7 +44,7 @@ youtube: VIDEO_ID
 Write the article here in Markdown.
 ```
 
-`featured` and `youtube` are optional. The filter is built from the categories in use, so spell them the same way each time:
+`featured` and `youtube` are optional. So are `searchTitle` and `searchDescription`, which replace the title and summary in Google results only. The filter is built from the categories in use, so spell them the same way each time:
 
 Business and entrepreneurship, Marketing strategies, Artificial intelligence, Technology and software, Business breakdowns, Book insights, Personal development, Kenya–South Korea.
 
