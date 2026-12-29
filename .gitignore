@@ -13,3 +13,6 @@ __pycache__/
 .claude/skills/seo/.setup.lock
 .claude/skills/seo/*runtime-state*
 .claude/skills/seo/ms-playwright/
+
+# Maps built by Graphify
+graphify-out/

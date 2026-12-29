@@ -1,0 +1,2 @@
+# Keep the installed Claude skills out of maps of this site
+.claude/
