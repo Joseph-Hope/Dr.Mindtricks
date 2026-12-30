@@ -6,6 +6,10 @@ export const siteConfig = {
   name: "Dr. Mindtricks",
   studio: "Dr. Mindtricks Creative Labs",
 
+  // false: prices, enquiry forms and booking buttons are replaced by "Not taking clients yet".
+  // true: everything below and in src/content comes back as it was.
+  takingClients: false,
+
   // Country code + number, digits only.
   whatsappNumber: "254742006166",
   whatsappMessage: "Hello Dr. Mindtricks! I saw your website and I'd like to talk about a project.",
@@ -24,7 +28,11 @@ export const siteConfig = {
   selftrickAppUrl: "https://selftrick.vercel.app",
 };
 
-export const whatsappLink = (message = siteConfig.whatsappMessage) =>
+export const closedNote = "Not taking clients yet";
+
+const greeting = siteConfig.takingClients ? siteConfig.whatsappMessage : "Hello Dr. Mindtricks! I saw your website.";
+
+export const whatsappLink = (message = greeting) =>
   `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const instagramLink = `https://instagram.com/${siteConfig.instagramHandle}`;

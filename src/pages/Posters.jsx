@@ -4,6 +4,7 @@ import { MotionPoster } from "../components/MotionPoster";
 import { PosterImage } from "../components/PosterImage";
 import { Steps } from "../components/Steps";
 import { asset } from "../lib/asset";
+import { closedNote, siteConfig } from "../siteConfig";
 import { kinds, posters, sizes, steps } from "../content/posters";
 
 // How the three posters at the top are fanned out.
@@ -51,8 +52,10 @@ export default function Posters() {
           <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
           <h1 className="display worn mt-6 max-w-[11ch] !text-[clamp(4rem,9.4vw,8.6rem)]" style={{ "--worn": `url(${asset("images/worn.png")})` }}>Posters that stop the scroll</h1>
           <p className="lead mt-8 max-w-[48ch] text-blush">Advertising for brands, products and events, designed so the message lands in a second or two.</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/contact?type=poster" className="btn btn-main">Send a poster brief <ArrowRight size={18} /></Link>
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {siteConfig.takingClients
+              ? <Link to="/contact?type=poster" className="btn btn-main">Send a poster brief <ArrowRight size={18} /></Link>
+              : <p className="text-[1.35rem] font-semibold">{closedNote}</p>}
             {posters.length > 0 && <a href="#gallery" className="btn btn-line">See the posters</a>}
           </div>
           </div>

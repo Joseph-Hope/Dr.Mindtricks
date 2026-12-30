@@ -4,6 +4,11 @@ import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { LensMark } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
+import { siteConfig } from "../siteConfig";
+
+const action = siteConfig.takingClients
+  ? { to: "/contact", label: "Let’s work together" }
+  : { to: "/insights", label: "Read the articles" };
 
 export const navItems = [
   { to: "/", label: "Home" },
@@ -55,8 +60,8 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn-main min-h-11 whitespace-nowrap px-5 py-2 text-[0.98rem]">
-            Let&rsquo;s work together
+          <Link to={action.to} className="btn btn-main min-h-11 whitespace-nowrap px-5 py-2 text-[0.98rem]">
+            {action.label}
           </Link>
         </nav>
 
@@ -89,7 +94,7 @@ export function Header() {
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-main w-full">Let&rsquo;s work together</Link>
+              <Link to={action.to} onClick={() => setOpen(false)} className="btn btn-main w-full">{action.label}</Link>
             </div>
           </m.nav>
         )}

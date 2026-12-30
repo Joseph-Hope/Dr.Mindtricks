@@ -4,7 +4,10 @@ import { Steps } from "../components/Steps";
 import { Skyline } from "../components/Skyline";
 import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
 import { areas, packages, steps } from "../content/consultancy";
-import { siteConfig } from "../siteConfig";
+import { NotOpenYet } from "../components/NotOpenYet";
+import { closedNote, siteConfig } from "../siteConfig";
+
+const open = siteConfig.takingClients;
 
 export default function Consultancy() {
   return (
@@ -16,14 +19,14 @@ export default function Consultancy() {
           <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
           <h1 className="display mt-6 max-w-[15ch] lg:max-w-[22ch]">Business consultancy that finds what is holding you back</h1>
           <p className="lead mt-8 max-w-[50ch] text-blush">Business and digital growth consultancy for startups, small businesses and companies entering a new market.</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          {open ? <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/contact?type=consultancy" className="btn btn-main">Send an enquiry <ArrowRight size={18} /></Link>
             {siteConfig.bookingUrl ? (
               <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">Book a consultation</a>
             ) : (
               <Link to="/contact?type=consultation" className="btn btn-line">Book a consultation</Link>
             )}
-          </div>
+          </div> : <NotOpenYet className="mt-9" />}
         </div>
       </section>
 
@@ -49,7 +52,7 @@ export default function Consultancy() {
       <section className="relative overflow-hidden">
         <span className="live light light-a left-[20%] top-[10%] h-[50rem] w-[70rem] opacity-70" />
         <div className="wrap section relative">
-          <h2 className="title">Three ways to work together</h2>
+          <h2 className="title">{open ? "Three ways to work together" : "Three packages I’m getting ready"}</h2>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {packages.map((p) => (
               <article key={p.name}>
@@ -62,12 +65,12 @@ export default function Consultancy() {
                     <CardItem as="ul" translateZ={20} className="mt-7 w-full grow">
                       {p.includes.map((i) => <li key={i} className="border-t border-white/25 py-2.5">{i}</li>)}
                     </CardItem>
-                    <CardItem as="p" translateZ={50} className={`mt-6 w-full font-semibold ${p.price ? "text-[1.75rem] leading-tight" : ""}`}>{p.price || "Priced after we talk"}</CardItem>
-                    {p.terms && <CardItem as="p" translateZ={30} className="mt-2 w-full text-blush">{p.terms}</CardItem>}
-                    {p.promise && <CardItem as="p" translateZ={30} className="mt-4 w-full border-l-2 border-white/60 pl-4">{p.promise}</CardItem>}
-                    <CardItem translateZ={40} className="mt-5 w-full">
+                    <CardItem as="p" translateZ={50} className={`mt-6 w-full font-semibold ${open && p.price ? "text-[1.75rem] leading-tight" : ""}`}>{open ? p.price || "Priced after we talk" : closedNote}</CardItem>
+                    {open && p.terms && <CardItem as="p" translateZ={30} className="mt-2 w-full text-blush">{p.terms}</CardItem>}
+                    {open && p.promise && <CardItem as="p" translateZ={30} className="mt-4 w-full border-l-2 border-white/60 pl-4">{p.promise}</CardItem>}
+                    {open && <CardItem translateZ={40} className="mt-5 w-full">
                       <Link to={`/contact?type=consultancy&service=${encodeURIComponent(p.name)}`} className="btn btn-line w-full">Ask about this<span className="sr-only">: {p.name}</span></Link>
-                    </CardItem>
+                    </CardItem>}
                   </CardBody>
                 </CardContainer>
               </article>
@@ -76,12 +79,12 @@ export default function Consultancy() {
         </div>
       </section>
 
-      <section className="on-paper section">
+      {open && <section className="on-paper section">
         <div className="wrap">
           <h2 className="title">What happens after you write</h2>
           <Steps steps={steps} className="mt-12 lg:grid-cols-4" />
         </div>
-      </section>
+      </section>}
     </>
   );
 }

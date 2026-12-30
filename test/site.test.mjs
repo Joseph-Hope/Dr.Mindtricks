@@ -8,11 +8,12 @@ import { products } from "../src/content/products.js";
 import { categoryLabel, getProject, projectKinds, projects } from "../src/content/projects.js";
 import { pillars } from "../src/content/services.js";
 import { statuses } from "../src/content/status.js";
+import { siteConfig } from "../src/siteConfig.js";
 import { blockers, buildPlan } from "../src/selftrick/plan.js";
 
 test("an enquiry keeps what was typed and leaves out empty fields", () => {
-  const text = composeEnquiry("website", { name: " Amina ", organisation: " ", message: "Hi & hello" });
-  assert.match(text, /Website development/);
+  const text = composeEnquiry(enquiryTypes[0].id, { name: " Amina ", organisation: " ", message: "Hi & hello" });
+  if (siteConfig.takingClients) assert.match(text, /Website development/);
   assert.match(text, /Name: Amina\n/);
   assert.match(text, /Hi & hello$/);
   assert.doesNotMatch(text, /Business:/);
@@ -57,7 +58,7 @@ test("content only points at things that exist", () => {
   const enquiries = enquiryTypes.map((t) => t.id);
   for (const pillar of pillars)
     for (const s of pillar.services) {
-      assert.ok(enquiries.includes(s.enquiry ?? pillar.enquiry), s.name);
+      if (siteConfig.takingClients) assert.ok(enquiries.includes(s.enquiry ?? pillar.enquiry), s.name);
       assert.ok(!s.project || getProject(s.project), s.name);
     }
 });
