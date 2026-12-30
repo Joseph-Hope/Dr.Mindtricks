@@ -1,6 +1,9 @@
 import { projects, getProject } from "../content/projects";
 import { insights, getInsight } from "../content/insights";
 
+import { siteConfig } from "../siteConfig";
+
+const open = siteConfig.takingClients;
 const studio = "Dr. Mindtricks Creative Labs";
 const maker = "Dr. Mindtricks";
 
@@ -10,7 +13,9 @@ const pages = {
   "/": {
     title: `Marketing, websites and AI for business | ${maker}`,
     description:
-      "One person for your marketing, design, website and AI automation. Working with businesses in Kenya, South Korea and worldwide. Tell me what you need.",
+      open
+        ? "One person for your marketing, design, website and AI automation. Working with businesses in Kenya, South Korea and worldwide. Tell me what you need."
+        : "Practical lessons on marketing, design, websites and AI for small businesses, with posters, projects and Selftrick by Dr. Mindtricks.",
   },
   "/about": {
     title: `About | ${studio}`,
@@ -22,18 +27,22 @@ const pages = {
   },
   "/services/consultancy": {
     name: "Business consultancy",
-    title: `Business consultancy in Kenya, from US$60 | ${maker}`,
-    description: "Start with a 90-minute session and get a one-page action plan within 3 working days, for US$60. For businesses in Kenya, South Korea and beyond.",
+    title: open ? `Business consultancy in Kenya, from US$60 | ${maker}` : `Business consultancy | ${maker}`,
+    description: open
+      ? "Start with a 90-minute session and get a one-page action plan within 3 working days, for US$60. For businesses in Kenya, South Korea and beyond."
+      : "Business strategy, marketing, technology and international business: the four areas Dr. Mindtricks covers. Not taking clients yet.",
   },
   "/services/content-month": {
     name: "Content Month",
-    title: `Short videos and posts for coaches, US$300 a month | ${maker}`,
-    description: "4 short videos and 8 designed posts a month for coaches, trainers and experts, with captions and scheduling. US$300 a month, with no filming day.",
+    title: open ? `Short videos and posts for coaches, US$300 a month | ${maker}` : `Short videos and posts for coaches | ${maker}`,
+    description: open
+      ? "4 short videos and 8 designed posts a month for coaches, trainers and experts, with captions and scheduling. US$300 a month, with no filming day."
+      : "A month of short videos and designed posts for coaches, trainers and experts, made without a filming day. Not taking clients yet.",
   },
   "/services/posters": {
     name: "Poster and advertising design",
     title: `Poster, flyer and social media ad design | ${maker}`,
-    description: "Advertising posters, event posters, flyers and social media adverts. See finished work, the sizes and how it works, then send me your brief.",
+    description: `Advertising posters, event posters, flyers and social media adverts. See finished work, the sizes and how it works${open ? ", then send me your brief" : ""}.`,
   },
   "/products": {
     title: `Products | ${studio}`,
@@ -53,8 +62,10 @@ const pages = {
     description: "Practical writing on business, marketing, AI, technology, personal development and Kenya–South Korea opportunities.",
   },
   "/contact": {
-    title: `Work with me | ${studio}`,
-    description: "Start a project, ask about a service, book a consultation or propose a collaboration.",
+    title: `${open ? "Work with me" : "Say hello"} | ${studio}`,
+    description: open
+      ? "Start a project, ask about a service, book a consultation or propose a collaboration."
+      : "Ask a question about an article, a video or Selftrick. Not taking clients yet.",
   },
 };
 

@@ -4,6 +4,10 @@ import { MotionPoster } from "../components/MotionPoster";
 import { Steps } from "../components/Steps";
 import { audience, contentMonth, steps } from "../content/contentMonth";
 import { asset } from "../lib/asset";
+import { NotOpenYet } from "../components/NotOpenYet";
+import { closedNote, siteConfig } from "../siteConfig";
+
+const open = siteConfig.takingClients;
 
 const enquiry = `/contact?type=marketing&service=${encodeURIComponent(contentMonth.name)}`;
 
@@ -18,10 +22,10 @@ export default function ContentMonth() {
             <Link to="/services" className="inline-flex items-center gap-2 py-2 text-blush hover:text-white"><ArrowLeft size={18} /> Services</Link>
             <h1 className="display mt-6 max-w-[12ch]">{contentMonth.name}: your ideas, made into videos</h1>
             <p className="lead mt-8 max-w-[46ch] text-blush">A month of short videos and posts for coaches, trainers and experts, made from your ideas without a filming day.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            {open ? <div className="mt-9 flex flex-wrap gap-3">
               <Link to={enquiry} className="btn btn-main">Ask about a month <ArrowRight size={18} /></Link>
               <a href="#price" className="btn btn-line">See the price</a>
-            </div>
+            </div> : <NotOpenYet className="mt-9" />}
           </div>
           <figure className="mx-auto w-full max-w-[19rem]">
             <div className="relative overflow-hidden rounded-2xl shadow-[0_24px_60px_-18px_rgb(50_6_0/0.75)]">
@@ -51,22 +55,24 @@ export default function ContentMonth() {
         <span className="live light light-a left-[20%] top-[10%] h-[50rem] w-[70rem] opacity-70" />
         <div className="wrap section relative grid gap-x-20 gap-y-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <h2 className="title">One package, one price</h2>
-            <p className="mt-8 text-[clamp(3rem,6vw,5rem)] font-semibold leading-none tracking-[-0.03em]">{price}</p>
-            <p className="lead mt-3 text-blush">a month. {terms}</p>
+            <h2 className="title">{open ? "One package, one price" : "What a month includes"}</h2>
+            {open ? (<>
+              <p className="mt-8 text-[clamp(3rem,6vw,5rem)] font-semibold leading-none tracking-[-0.03em]">{price}</p>
+              <p className="lead mt-3 text-blush">a month. {terms}</p>
+            </>) : <p className="lead mt-6 text-blush">{closedNote}</p>}
           </div>
           <div className="glass rounded-3xl p-7 sm:p-9">
             <h3 className="heading">What you receive each month</h3>
             <ul className="mt-6">
               {includes.map((i) => <li key={i} className="border-t border-white/25 py-3">{i}</li>)}
             </ul>
-            {founding && (
+            {open && founding && (
               <div className="mt-6 border-l-2 border-white/60 pl-4">
                 <p className="font-semibold">{founding.title}</p>
                 <p className="mt-1 text-blush">{founding.text}</p>
               </div>
             )}
-            <Link to={enquiry} className="btn btn-main mt-8 w-full">Ask about a month <ArrowRight size={18} /></Link>
+            {open && <Link to={enquiry} className="btn btn-main mt-8 w-full">Ask about a month <ArrowRight size={18} /></Link>}
           </div>
         </div>
       </section>

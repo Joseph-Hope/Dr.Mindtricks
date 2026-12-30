@@ -14,14 +14,14 @@ export const pillars = [
         problem: "You know something is holding the business back, and you are too close to see what.",
         receives: ["An assessment of where you are", "Opportunities in order of value", "A recommended plan", "Help putting it in place, if you want it"],
         enquiry: "consultancy",
-        link: { to: "/services/consultancy", label: "See areas and packages" },
+        link: { to: "/services/consultancy", label: "See the four areas" },
       },
       {
         name: "Content Month",
         summary: "A month of short videos and posts for coaches, trainers and experts, made from your ideas.",
         problem: "People trust you once they hear you, and too few of them hear you.",
         receives: ["4 short videos", "8 designed posts with captions", "Scheduling on two platforms", "A one-page monthly report"],
-        link: { to: "/services/content-month", label: "See the package and price" },
+        link: { to: "/services/content-month", label: "See what’s in a month" },
       },
       {
         name: "Digital marketing strategy",

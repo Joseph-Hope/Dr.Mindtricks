@@ -14,6 +14,7 @@ npm test         # check the forms, the goal tool and article files
 | To change | Edit |
 | --- | --- |
 | Email, WhatsApp, Instagram, booking link, Selftrick app link | `src/siteConfig.js` |
+| Open or closed to clients (prices, enquiry form and booking buttons) | `takingClients` in `src/siteConfig.js` |
 | Projects | `src/content/projects.js` |
 | Services | `src/content/services.js` |
 | Consultancy areas, packages and prices | `src/content/consultancy.js` |

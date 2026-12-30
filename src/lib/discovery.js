@@ -8,7 +8,7 @@ import { insights, getInsight } from "../content/insights";
 import { products } from "../content/products";
 import { getProject, projects } from "../content/projects";
 import { pillars } from "../content/services";
-import { instagramLink, siteConfig } from "../siteConfig";
+import { closedNote, instagramLink, siteConfig } from "../siteConfig";
 import { getMeta } from "./meta";
 
 const latestArticle = insights[0]?.date;
@@ -54,7 +54,7 @@ export function structuredData(path, root) {
     knowsAbout: pillars.flatMap((p) => p.services.map((s) => s.name)),
     contactPoint: {
       "@type": "ContactPoint",
-      contactType: "sales",
+      contactType: siteConfig.takingClients ? "sales" : "general",
       url: `${root}/contact`,
       ...(siteConfig.email && { email: siteConfig.email }),
     },
@@ -113,17 +113,17 @@ export function structuredData(path, root) {
   if (path === "/services/consultancy") {
     graph.push(service("Business consultancy", meta.description, { url, serviceType: areas.map((a) => a.title) }));
     for (const p of packages) {
-      const offers = offer(p.price);
+      const offers = siteConfig.takingClients && offer(p.price);
       graph.push(service(p.name, `${p.fits} Includes: ${p.includes.join("; ")}.`, { url, ...(offers && { offers }) }));
     }
   }
   if (path === "/services/content-month")
     graph.push(service(contentMonth.name, meta.description, {
       url,
-      offers: {
+      ...(siteConfig.takingClients && { offers: {
         "@type": "Offer",
         priceSpecification: { "@type": "UnitPriceSpecification", price: Number(contentMonth.price.replace(/\D/g, "")), priceCurrency: "USD", unitText: "month" },
-      },
+      } }),
     }));
   if (path === "/services/posters") graph.push(service("Poster and advertising design", meta.description, { url }));
 
@@ -185,9 +185,9 @@ ${siteConfig.studio} is the one-person studio of ${siteConfig.name}, a software 
 
 ${["/services", "/services/consultancy", "/services/content-month", "/services/posters"].map(main).join("\n")}
 
-## Consultancy packages
+## Consultancy packages${siteConfig.takingClients ? "" : ` (${closedNote.toLowerCase()})`}
 
-${packages.map((p) => `- ${p.name}, ${p.price || "priced after we talk"}: ${p.fits} Includes: ${p.includes.join("; ")}.`).join("\n")}
+${packages.map((p) => `- ${p.name}${siteConfig.takingClients ? `, ${p.price || "priced after we talk"}` : ""}: ${p.fits} Includes: ${p.includes.join("; ")}.`).join("\n")}
 
 ## Products and projects
 

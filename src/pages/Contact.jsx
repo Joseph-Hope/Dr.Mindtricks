@@ -5,7 +5,9 @@ import { Clocks } from "../components/Clocks";
 import { InstagramIcon, WhatsAppIcon } from "../components/Icons";
 import { sizes } from "../content/posters";
 import { composeEnquiry, enquiryTypes } from "../lib/enquiry";
-import { instagramLink, siteConfig, whatsappLink } from "../siteConfig";
+import { closedNote, instagramLink, siteConfig, whatsappLink } from "../siteConfig";
+
+const open = siteConfig.takingClients;
 
 const empty = { name: "", organisation: "", website: "", size: "", timeline: "", availability: "", message: "" };
 
@@ -29,7 +31,7 @@ const fieldsFor = {
 
 export default function Contact() {
   const [params] = useSearchParams();
-  const [type, setType] = useState("website");
+  const [type, setType] = useState(enquiryTypes[0].id);
   const [values, setValues] = useState(empty);
   const [sent, setSent] = useState("");
   const form = useRef(null);
@@ -39,7 +41,7 @@ export default function Contact() {
     const wanted = params.get("type");
     if (enquiryTypes.some((t) => t.id === wanted)) setType(wanted);
     const service = params.get("service");
-    if (service) setValues((v) => (v.message ? v : { ...v, message: `I'm interested in: ${service}.\n` }));
+    if (open && service) setValues((v) => (v.message ? v : { ...v, message: `I'm interested in: ${service}.\n` }));
   }, [params]);
 
   const { kind } = enquiryTypes.find((t) => t.id === type);
@@ -68,7 +70,7 @@ export default function Contact() {
 
   const sendEmail = () => {
     if (!form.current.reportValidity()) return;
-    const subject = `Enquiry: ${enquiryTypes.find((t) => t.id === type).label}`;
+    const subject = open ? `Enquiry: ${enquiryTypes.find((t) => t.id === type).label}` : "Message from your website";
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`;
   };
 
@@ -83,18 +85,20 @@ export default function Contact() {
       <span className="live light light-a opacity-60 -left-[20%] top-[24rem] h-[60rem] w-[70rem]" />
       <div className="wrap relative grid gap-x-20 gap-y-16 pb-20 pt-12 lg:grid-cols-[1.25fr_1fr] lg:pb-28 lg:pt-20">
       <div>
-        <h1 className="display">Tell me what you&rsquo;re working on</h1>
-        <p className="lead mt-6 max-w-[48ch] text-blush">Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</p>
+        <h1 className="display">{open ? <>Tell me what you&rsquo;re working on</> : "Say hello"}</h1>
+        <p className="lead mt-6 max-w-[48ch] text-blush">{open
+          ? <>Fill this in, then send it by WhatsApp{siteConfig.email && " or email"}. A rough idea is enough to start.</>
+          : <>{closedNote}. Questions about an article, a video or Selftrick are welcome.</>}</p>
 
         <form ref={form} onSubmit={submit} className="glass mt-10 scroll-mt-28 space-y-8 rounded-3xl p-5 sm:p-8">
-          <fieldset>
+          {open && <fieldset>
             <legend className="label">What is it about?</legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {enquiryTypes.map((t) => (
                 <button key={t.id} type="button" className="chip" aria-pressed={type === t.id} onClick={() => setType(t.id)}>{t.label}</button>
               ))}
             </div>
-          </fieldset>
+          </fieldset>}
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
@@ -165,7 +169,7 @@ export default function Contact() {
 
       <aside className="space-y-14 lg:pt-4">
         <Clocks className="max-w-[30rem]" />
-        <div>
+        {open && <div>
           <h2 className="heading">Prefer to talk it through?</h2>
           <p className="mt-2 max-w-[42ch] text-blush">Book a consultation and we can work out what you need before you commit to anything.</p>
           {siteConfig.bookingUrl ? (
@@ -173,7 +177,7 @@ export default function Contact() {
           ) : (
             <button type="button" onClick={book} className="btn btn-line mt-5">Book a consultation</button>
           )}
-        </div>
+        </div>}
         <div>
           <h2 className="heading">Direct lines</h2>
           <ul className="mt-3 space-y-1">

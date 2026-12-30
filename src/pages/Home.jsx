@@ -6,7 +6,7 @@ import { LensPortrait } from "../components/LensPortrait";
 import { motionPaused } from "../components/MotionToggle";
 import { Skyline } from "../components/Skyline";
 import { Waves } from "../components/Waves";
-import { siteConfig } from "../siteConfig";
+import { closedNote, siteConfig } from "../siteConfig";
 import { asset } from "../lib/asset";
 import { PathArt } from "../components/PathArt";
 import { ProjectMedia } from "../components/ProjectMedia";
@@ -82,7 +82,9 @@ function Hero() {
             I&rsquo;m Dr. Mindtricks. I build websites, design posters and plan marketing for businesses in Kenya, South Korea and beyond.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn btn-main max-[24rem]:px-4">Work with me <ArrowRight size={18} /></Link>
+            {siteConfig.takingClients
+              ? <Link to="/contact" className="btn btn-main max-[24rem]:px-4">Work with me <ArrowRight size={18} /></Link>
+              : <Link to="/insights" className="btn btn-main max-[24rem]:px-4">Read the articles <ArrowRight size={18} /></Link>}
             <Link to="/projects" className="btn btn-line max-[24rem]:px-4">See my work</Link>
           </div>
 
@@ -141,20 +143,20 @@ const offers = [
     to: "/services/consultancy",
     name: "Business consultancy",
     text: "Bring one question. Leave with a clear next step, and get a one-page action plan within 3 working days.",
-    price: `${packages[0].price} for a 90-minute session`,
+    price: siteConfig.takingClients ? `${packages[0].price} for a 90-minute session` : closedNote,
   },
   {
     to: "/services/content-month",
     name: contentMonth.name,
     text: "Short videos and designed posts for coaches, trainers and experts, made from your ideas without a filming day.",
-    price: `${contentMonth.price} a month`,
+    price: siteConfig.takingClients ? `${contentMonth.price} a month` : closedNote,
   },
 ];
 
 function Offers() {
   return (
     <div className="mt-12 md:mt-16">
-      <h3 className="title !text-[clamp(2rem,3.4vw,3rem)]">Two good places to start</h3>
+      <h3 className="title !text-[clamp(2rem,3.4vw,3rem)]">{siteConfig.takingClients ? "Two good places to start" : "Two services I’m getting ready"}</h3>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {offers.map((o) => (
           <Link key={o.to} to={o.to} className="group flex flex-col rounded-3xl border-[1.5px] border-paper-line p-7 transition-colors duration-300 hover:border-mark sm:p-8">

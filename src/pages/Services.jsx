@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Plus } from "lucide-react";
 import { pillars } from "../content/services";
 import { getProject } from "../content/projects";
+import { closedNote, siteConfig } from "../siteConfig";
 
 function Service({ service, pillar, startOpen }) {
   const project = service.project && getProject(service.project);
@@ -28,7 +29,9 @@ function Service({ service, pillar, startOpen }) {
           </ul>
         </div>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-4 sm:col-span-2">
-          <Link to={enquiry} className="btn btn-line">Enquire about this <ArrowRight size={18} /></Link>
+          {siteConfig.takingClients
+            ? <Link to={enquiry} className="btn btn-line">Enquire about this <ArrowRight size={18} /></Link>
+            : <p className="font-semibold text-mark">{closedNote}</p>}
           {service.link && <Link to={service.link.to} className="link">{service.link.label}</Link>}
           {project && !service.link && <Link to={`/projects/${project.slug}`} className="link">Example: {project.title}</Link>}
         </div>
@@ -41,7 +44,7 @@ export default function Services() {
   return (
     <>
       <section className="wrap pb-16 pt-12 lg:pb-24 lg:pt-20">
-        <h1 className="display max-w-[15ch]">Pick one service, or bring me the whole problem</h1>
+        <h1 className="display max-w-[15ch]">{siteConfig.takingClients ? "Pick one service, or bring me the whole problem" : "What I do, in three parts"}</h1>
         <p className="lead mt-8 max-w-[54ch] text-blush">
           Everything here falls under three jobs: getting you found, building what people find, and deciding what is worth doing in the first place.
         </p>
