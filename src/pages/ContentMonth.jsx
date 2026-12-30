@@ -26,7 +26,7 @@ export default function ContentMonth() {
           <figure className="mx-auto w-full max-w-[19rem]">
             <div className="relative overflow-hidden rounded-2xl shadow-[0_24px_60px_-18px_rgb(50_6_0/0.75)]">
               <img src={asset("images/content-month.webp")} alt="Still from a paper-style video: the words Real progress stays flat above two charts, by of Dr. Mindtricks" width="720" height="1280" className="h-auto w-full" />
-              <MotionPoster src="video/content-month.mp4" />
+              <MotionPoster src="video/content-month.mp4" soundSrc="video/content-month-sound.mp4" />
             </div>
             <figcaption className="mt-4 text-blush">From my own series on the book Atomic Habits.</figcaption>
           </figure>

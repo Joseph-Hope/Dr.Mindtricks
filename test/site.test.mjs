@@ -46,7 +46,7 @@ test("content only points at things that exist", () => {
     files.push(`/images/posters/${p.file}.webp`, `/images/posters/${p.file}-560.webp`);
     if (p.motion) files.push(`/video/posters/${p.file}.mp4`);
   }
-  files.push("/images/content-month.webp", "/video/content-month.mp4");
+  files.push("/images/content-month.webp", "/video/content-month.mp4", "/video/content-month-sound.mp4");
   for (const name of [...homePosters, ...projectPosters]) assert.ok(posters.some((p) => p.file === name), name);
   for (const file of files) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
   for (const p of projects) {
