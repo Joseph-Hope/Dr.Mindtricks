@@ -16,3 +16,6 @@ __pycache__/
 
 # Maps built by Graphify
 graphify-out/
+
+# Mixkit audio, put back by .claude/skills/video-shotcraft/restore-audio.sh
+.claude/skills/video-shotcraft/**/*.mp3
